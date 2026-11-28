@@ -1389,6 +1389,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 768px) {
 	.news__details {
 		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
 	}
 	.news__details dt {
 		padding: 16px 10px 4px;
