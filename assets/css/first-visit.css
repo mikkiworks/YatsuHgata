@@ -133,3 +133,15 @@
 		transition: none;
 	}
 }
+
+#course .section__imgarea {
+	margin-bottom: 20px;
+}
+
+#course .section__imgarea img {
+	display: block;
+}
+
+#course figcaption {
+	margin: 20px 0 0;
+}
