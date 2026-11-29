@@ -44,6 +44,10 @@
 	margin: 24px 0;
 }
 
+.visit-links + .section__h3 {
+	margin-top: 60px;
+}
+
 .visit-link {
 	display: flex;
 	flex: 1;

@@ -1176,7 +1176,7 @@ h1, h2, h3, h4, h5, h6 {
 .tidearea__title {
 	display: block;
 	margin: 0 0 8px 0;
-	text-align: right;
+	text-align: center;
 		
 	@media (max-width: 1200px) {
 		text-align: center;
