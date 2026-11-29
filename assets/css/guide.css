@@ -47,6 +47,10 @@
 	margin-bottom: 12px;
 }
 
+#walking-map .walk-route + .visit-links {
+	margin-top: 40px;
+}
+
 @media (max-width: 768px) {
 	.is-instagram .walking-guide.guide-page .pagetitle {
 		font-size: clamp(20px, 6vw, 26px);
