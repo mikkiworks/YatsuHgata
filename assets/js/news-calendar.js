@@ -121,12 +121,20 @@ window.initNewsCalendar = async () => {
    for (const event of periods.sort((a,b) => a.start.localeCompare(b.start))) {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = new URL(event.href, new URL('./', location.href)).href;a.textContent = event.title;
-    const dates = document.createElement('p');dates.className = 'news-calendar__help';
-    const label = value => `${Number(value.slice(0,4))}年${Number(value.slice(5,7))}月${Number(value.slice(8))}日`;
-    dates.textContent = `${label(event.start)}〜${label(event.end)}`;
-    if(event.exclude.length) dates.textContent += `（実施しない日：${event.exclude.map(label).join('、')}）`;
-    li.append(a, dates);ul.append(li);
+    a.href = new URL(event.href, new URL('./', location.href)).href;
+    a.textContent = event.title.replace(/^(?:\d{4}年)?\d{1,2}月[^、]*、/, '');
+    const dates = document.createElement('p');dates.className = 'news-calendar__period-date';
+    const acrossYears = event.start.slice(0,4) !== event.end.slice(0,4);
+    const label = value => `${acrossYears ? `${Number(value.slice(0,4))}年` : ''}${Number(value.slice(5,7))}月${Number(value.slice(8))}日`;
+    const strong = document.createElement('strong');
+    strong.textContent = `${label(event.start)}〜${label(event.end)}`;
+    dates.append(strong);
+    li.append(dates, a);
+    if(event.exclude.length) {
+     const note = document.createElement('p');note.className = 'news-calendar__help';
+     note.textContent = `実施しない日：${event.exclude.map(label).join('、')}`;li.append(note);
+    }
+    ul.append(li);
    }
    section.append(ul);
   }

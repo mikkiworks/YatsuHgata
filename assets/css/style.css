@@ -2445,3 +2445,5 @@ h1, h2, h3, h4, h5, h6 {
 .news-calendar__periods h3 { font-size: 18px; }
 .news-calendar__periods ul { padding-left: 22px; }
 .news-calendar__periods li { margin: 16px 0; }
+
+.news-calendar__period-date { margin: 0 0 4px; }
