@@ -5,7 +5,7 @@
 .tides-table thead { background: #246b9f; color: #fff; }
 .tides-table th:first-child { width: 30%; }
 .tides-table tbody th { font-weight: normal; }
-.tides-table .is-today { background: #fff4cc; }
+.tides-table .is-today { background: #f1f8fe; }
 .tides-table .is-today th { font-weight: bold; }
 .tides-table .is-saturday th { color: #246b9f; }
 .tides-table .is-sunday th { color: #a63e3e; }
