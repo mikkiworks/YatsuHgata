@@ -68,11 +68,11 @@ window.initNewsCalendar = async () => {
   const table = document.createElement('table');
   table.className = 'news-calendar__table'; table.setAttribute('aria-labelledby', heading.id);
   const head = table.createTHead().insertRow();
-  for (const day of ['日','月','火','水','木','金','土']) {
+  for (const day of ['月','火','水','木','金','土','日']) {
    const th = document.createElement('th'); th.scope = 'col'; th.textContent=day; head.append(th);
   }
   const body = table.createTBody();
-  const start = dateFor(month).getUTCDay();
+  const start = (dateFor(month).getUTCDay() + 6) % 7;
   const last = dateFor(month); last.setUTCMonth(last.getUTCMonth()+1);last.setUTCDate(0);
   const days = last.getUTCDate();
   for (let slot=0; slot<Math.ceil((start+days)/7)*7; slot++) {
