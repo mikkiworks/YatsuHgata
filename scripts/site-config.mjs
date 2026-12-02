@@ -8,6 +8,7 @@ export const pages = new Map([
 	['about/master.html', 'about'],
 	['access/index.html', 'access'],
 	['contact/index.php', 'contact'],
+	['community/index.html', null],
 	['guide/index.html', 'guide'],
 	['guide/rose-garden.html', 'guide'],
 	['guide/first-visit.html', 'guide'],
