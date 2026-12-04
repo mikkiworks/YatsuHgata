@@ -103,7 +103,6 @@ window.initNewsCalendar = async () => {
     li.append(a);ul.append(li);
    }
    details.append(ul);
-   const note=document.createElement('p');note.className='news-calendar__help';note.textContent='時間・参加方法・開催変更については各記事をご確認ください。';details.append(note);
   }
   panel.append(controls,help,table,details);
   const monthStart = `${month}-01`;
