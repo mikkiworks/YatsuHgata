@@ -16,7 +16,7 @@
 
 .community-filters button {
 	min-width: 6.8rem;
-	padding: .45rem 1.15rem;
+	padding: .25rem 1.15rem;
 	border: 1px solid #69b2ff;
 	border-radius: 999px;
 	background: #f2f8ff;
@@ -42,10 +42,29 @@
 	display: none;
 }
 
+.community-card:not([hidden]) {
+	display: grid;
+	grid-template-columns: min(27%, 180px) minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(.75rem, 3vw, 2rem);
+}
+
+.community-card:not([hidden]) ~ .community-card:not([hidden]) {
+	position: relative;
+}
+
+.community-card:not([hidden]) ~ .community-card:not([hidden])::before {
+	content: '';
+	position: absolute;
+	inset: calc(-1 * var(--community-card-gap) / 2) 0 auto;
+	border-top: 1px dotted #c9c9c9;
+}
+
 .community-list {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.75rem clamp(1rem, 5vw, 3.125rem);
+	grid-template-columns: minmax(0, 1fr);
+	--community-card-gap: 2.25rem;
+	row-gap: var(--community-card-gap);
 	padding: 2rem 0 3rem;
 }
 
@@ -58,53 +77,22 @@
 	border-radius: 10px;
 }
 
-.community-card__open {
-	display: block;
-	width: 100%;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-}
-
-.community-card__open span {
-	display: block;
-	padding: .5rem .5rem 0;
-}
-
-.community-detail {
-	position: fixed;
-	inset: 0;
-	width: min(32rem, calc(100% - 2rem));
-	max-height: calc(100% - 2rem);
-	margin: auto;
-	padding: 1.5rem;
-	border: 0;
+.community-card__runrun {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 6 / 5;
 	border-radius: 10px;
-	overflow: auto;
+	overflow: hidden;
+	background: url('../images/community/cafe-runrun.jpg') center top / 320% auto no-repeat;
 }
 
-.community-detail::backdrop {
-	background: rgb(0 0 0 / 45%);
-}
-
-.community-detail__header {
-	padding-inline-end: 2rem;
-}
-
-.community-detail__header form {
-	position: absolute;
-	top: .375rem;
-	right: .375rem;
-}
-
-.community-detail button {
-	font: inherit;
-	cursor: pointer;
-	white-space: nowrap;
+.community-card__runrun img {
+	display: block;
+	width: 68%;
+	height: auto;
+	mask-image: linear-gradient(to right, transparent, #000 10% 90%, transparent),
+		linear-gradient(to bottom, transparent, #000 15% 85%, transparent);
+	mask-composite: intersect;
 }
 
 .community-card__meta {
@@ -113,48 +101,29 @@
 	font-size: .9rem;
 }
 
-.community-card h2,
-.community-detail h2 {
-	margin: 0;
-	font-size: 1.15rem;
+.community-card h2 {
+	margin: .25rem 0 0;
+	font-size: 1rem;
 	font-weight: 700;
 }
 
-.community-detail__body {
-	display: grid;
-	grid-template-columns: clamp(4.5rem, 28%, 8rem) minmax(0, 1fr);
-	align-items: start;
-	gap: .875rem;
-	margin-top: .75rem;
+.community-card__content:only-child {
+	grid-column: 1 / -1;
 }
 
-.community-detail__photo {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 6 / 5;
-	object-fit: cover;
-	border-radius: 8px;
-}
-
-.community-detail__body p:not(.community-card__meta) {
-	font-size: .9375rem;
+.community-card__content > p:not(.community-card__meta) {
 	line-height: 1.5;
-}
-
-.community-detail h2 {
-	margin-block-start: -.25rem;
 }
 
 .community-card__links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: .45rem;
+	align-items: baseline;
+	gap: .45rem .65rem;
 	margin-top: 1rem;
 	font-size: .95rem;
 }
 
-.community-card__links a,
 .community-card__links a {
 	color: #3992d5;
 }
@@ -175,14 +144,7 @@
 	}
 
 	.community-list {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		--community-card-gap: 2rem;
 		padding: 1.5rem 0;
-	}
-}
-
-@media (max-width: 480px) {
-	.community-list {
-		grid-template-columns: 1fr;
 	}
 }
