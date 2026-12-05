@@ -1047,7 +1047,7 @@ h1, h2, h3, h4, h5, h6 {
 		}
 	}
 	@media (max-width: 768px) {
-		height: 240px;
+		height: 300px;
 		margin: 0 0 24px 0;
 			
 		&::before {
@@ -1072,7 +1072,8 @@ h1, h2, h3, h4, h5, h6 {
   margin: 60px auto 0 auto;
   transform: translateX(-40px);
   writing-mode: vertical-rl;
-  text-shadow: 0 0 15px rgba(0, 0, 0, 0.45);
+  color: #1F4E66;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.9);
   font-size: 45px;
   font-family: "Hannari", serif;
   letter-spacing: 0.15em;
@@ -1094,6 +1095,56 @@ h1, h2, h3, h4, h5, h6 {
 	@media (max-width: 1200px) {
 		margin-top: 60px;
 	}
+}
+
+/* ヒーロー下部の導線ボタン */
+.topvisual__cta {
+	position: absolute;
+	left: 50%;
+	bottom: 44px;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 16px;
+	z-index: 2;
+
+	@media (max-width: 1200px) {
+		bottom: 24px;
+	}
+	@media (max-width: 768px) {
+		bottom: 14px;
+		gap: 10px;
+		width: max-content;
+		max-width: 94%;
+	}
+}
+.topvisual__cta-btn {
+	padding: 14px 28px;
+	border: 1px solid #1769A3;
+	border-radius: 999px;
+	background: #fff;
+	color: #1769A3;
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1.2;
+	white-space: nowrap;
+	box-shadow: 0 4px 16px rgba(31, 78, 102, 0.18);
+	transition: background-color 0.2s, color 0.2s;
+
+	@media (max-width: 768px) {
+		padding: 10px 18px;
+		font-size: 14px;
+	}
+}
+.topvisual__cta-btn:hover {
+	background: #EAF4FC;
+}
+.topvisual__cta-btn--primary {
+	background: #1769A3;
+	color: #fff;
+}
+.topvisual__cta-btn--primary:hover {
+	background: #12567F;
+	color: #fff;
 }
 
 /* メインフォト */
@@ -1151,6 +1202,10 @@ h1, h2, h3, h4, h5, h6 {
 	height: 200px;
 	top: 490px;
 	left: 170px;
+
+	@media (max-width: 768px) {
+		display: none;
+	}
 	
 	@media (max-width: 1200px) {
 		width: 180px;
@@ -1187,6 +1242,16 @@ h1, h2, h3, h4, h5, h6 {
 	display: block;
 	margin: 0 0 6px 0;
 	text-align: center;
+}
+
+/* ヒーロー内の満干時間はカード状にして目立たせる */
+.topvisual .tidearea {
+	padding: 14px 18px;
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 4px 16px rgba(31, 78, 102, 0.12);
+	font-size: 0.9rem;
 }
 
 
