@@ -475,6 +475,59 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
+/* トップのパートナー募集バナー */
+.partner__cta {
+	display: block;
+	width: 100%;
+	padding: 40px 24px;
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	background-color: #EAF4FC;
+	background-image: url(../images/bg_btn_wave.png);
+	background-repeat: no-repeat;
+	background-size: contain;
+	background-position-y: bottom;
+	text-align: center;
+	transition: background-color 0.3s;
+
+	@media (max-width: 768px) {
+		padding: 30px 16px;
+	}
+}
+.partner__cta:hover {
+	background-color: #dceffc;
+}
+.partner__cta-label {
+	display: block;
+	margin: 0 0 12px 0;
+	font-size: 24px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	color: #1769A3;
+
+	@media (max-width: 768px) {
+		font-size: 20px;
+	}
+}
+.partner__cta-text {
+	display: block;
+	margin: 0 0 22px 0;
+	font-size: 15px;
+	line-height: 1.8;
+	color: #444;
+}
+.partner__cta-link {
+	display: inline-block;
+	padding: 12px 28px;
+	border-radius: 999px;
+	background: #1769A3;
+	color: #fff;
+	font-size: 15px;
+	font-weight: bold;
+	line-height: 1.2;
+	box-shadow: 0 4px 16px rgba(31, 78, 102, 0.18);
+}
+
 .partner__text {
 	display: block;
 	margin: 30px 0 0 0;
@@ -2358,6 +2411,12 @@ h1, h2, h3, h4, h5, h6 {
 	}
 	.is-instagram .partner__item.looking {
 		font-size: 14px;
+	}
+	.is-instagram .partner__cta-label {
+		font-size: 16px;
+	}
+	.is-instagram .partner__cta-text {
+		font-size: 12px;
 	}
 
 	.is-instagram .footer__list {
