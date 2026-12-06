@@ -1256,10 +1256,6 @@ h1, h2, h3, h4, h5, h6 {
 	top: 490px;
 	left: 170px;
 
-	@media (max-width: 768px) {
-		display: none;
-	}
-	
 	@media (max-width: 1200px) {
 		width: 180px;
 		top: auto;
@@ -1267,8 +1263,11 @@ h1, h2, h3, h4, h5, h6 {
 		left: 25%;
 	}
 	@media (max-width: 768px) {
-		width: 20%;
-		left: 15%;
+		width: 17%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		left: 5%;
+		bottom: 80px;
 	}
 }
 
@@ -1573,6 +1572,35 @@ h1, h2, h3, h4, h5, h6 {
 }
 .news__title {
 	margin: 2px 0 0 18px;
+}
+
+/* トップページ PICK UP（サムネイル付き） */
+.news__list--pickup a {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+.news__list--pickup a::before {
+	content: none;
+}
+.news__thumb {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	border-radius: 8px;
+	flex: none;
+
+	@media (max-width: 768px) {
+		width: 76px;
+		height: 76px;
+	}
+}
+.news__body {
+	flex: 1;
+	min-width: 0;
+}
+.news__list--pickup .news__title {
+	margin-left: 0;
 }
 
 
