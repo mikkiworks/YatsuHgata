@@ -229,34 +229,50 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ロゴ */
 .sidebar__logo {
-	display: block;
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	width: 100%;
 	padding: 30px 0 40px 0;
-	text-align: center;
+	text-decoration: none;
 	
 	@media (max-width: 1200px) {
-		padding: 30px 0 20px 0;
+		justify-content: center;
+		padding: 16px 0 12px 0;
 	}
 	
 	@media (max-width: 768px) {
-		padding: 20px 0 10px 0;
+		padding: 14px 0 10px 0;
 	}
 }
 
-.sidebar__logo img {
-	display: inline;
-	width: 170px;
-	position: relative;
-	left: -8px;
-	
-	@media (max-width: 1200px) {
-		width: 230px;
-		left: 0;
-	}
+.logo__badge {
+	display: block;
+	width: 44px;
+	height: 44px;
+}
 
-	@media (max-width: 768px) {
-		width: 180px;
-	}
+.logo__txt {
+	display: flex;
+	flex-direction: column;
+}
+
+.logo__en {
+	font-size: 8.5px;
+	font-weight: 700;
+	letter-spacing: 2.6px;
+	line-height: 1.2;
+	color: var(--color-primary-dark);
+	white-space: nowrap;
+}
+
+.logo__ja {
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	line-height: 1.25;
+	color: #222;
+	white-space: nowrap;
 }
 
 /* サイドバー Instagram */
@@ -292,7 +308,6 @@ h1, h2, h3, h4, h5, h6 {
 	line-height: 1.2;
 	letter-spacing: 0.5px;
 	font-size: 1.1rem;
-	font-family: var(--font-family-serif);
 	color: #333;
 	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -574,12 +589,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ロゴ */
 .footer__logo {
-	display: block;
-	width: 140px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: max-content;
+	max-width: 100%;
 	margin: auto;
-}
-.footer__logo img {
-	width: 100%;
+	text-decoration: none;
 }
 
 /* リンクリスト */
@@ -1097,188 +1114,105 @@ h1, h2, h3, h4, h5, h6 {
 	position: relative;
 	overflow: hidden;
 	background: var(--color-bg-base);
-	height: 730px;
+	background-image: url('../images/hero-sunset.webp');
+	background-size: cover;
+	background-position: center 55%;
+	height: 84vh;
+	min-height: 560px;
+	max-height: 880px;
 	
 	@media (max-width: 1200px) {
-		height: 400px;
+		height: 54vh;
+		min-height: 360px;
+		max-height: none;
 		margin: 0 0 40px 0;
-			
-		&::before {
-			top: 0;
-			right: 100px;
-		}
-	}
-	@media (max-width: 768px) {
-		height: 300px;
-		margin: 0 0 24px 0;
-			
-		&::before {
-			right: 50px;
-		}
 	}
 }
-.topvisual::before {
+.topvisual::after {
 	content: "";
 	position: absolute;
-	top: 80px;
-	right: 200px;
-	width: 90%;
-	height: 80%;
-	border: 1px solid #D3E7F9;
-	border-radius: 50%;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 72px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,58 C240,102 480,14 760,42 C1040,70 1240,28 1440,58 L1440,100 L0,100 Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat;
 	pointer-events: none;
+	z-index: 1;
+	
+	@media (max-width: 1200px) {
+		height: 44px;
+	}
 }
 
 /* キャッチコピー */
 .topvisual__title {
-  margin: 60px auto 0 auto;
-  transform: translateX(-40px);
-  writing-mode: vertical-rl;
-  color: #1F4E66;
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.9);
-  font-size: 45px;
-  font-family: "Hannari", serif;
-  letter-spacing: 0.15em;
-  line-height: 1.8;
+	position: absolute;
+	top: 48%;
+	left: 8%;
+	margin: 0;
+	transform: translateY(-50%);
+	font-family: "Noto Sans JP", sans-serif;
+	line-height: 1.5;
+	z-index: 2;
+	color: #fff;
+	text-shadow: 0 1px 14px rgba(43, 20, 0, 0.38);
+}
+
+.hero-ja {
+	display: block;
+	font-size: 56px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	line-height: 1.4;
+	animation: hero-line-in 1s ease 0s both;
 	
 	@media (max-width: 1200px) {
-		margin: 0 auto;
-		transform: translateX(0);
-		font-size: 38px;
-		line-height: 1.5;
-	}
-	@media (max-width: 768px) {
-		font-size: 22px;
+		font-size: 30px;
 	}
 }
-.topvisual__space {
-  margin-top: 260px;
 
+.hero-en {
+	display: block;
+	margin-top: 18px;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	line-height: 1.6;
+	color: #333;
+	text-shadow: none;
+	animation: hero-line-in 1s ease 1.6s both;
+	
 	@media (max-width: 1200px) {
-		margin-top: 60px;
+		margin-top: 12px;
+		font-size: 10px;
+		letter-spacing: 0.22em;
+	}
+}
+
+@keyframes hero-line-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+		filter: blur(5px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-ja,
+	.hero-en {
+		animation: none;
 	}
 }
 
 /* ヒーロー下部の導線ボタン */
-.topvisual__cta {
-	position: absolute;
-	left: 50%;
-	bottom: 44px;
-	transform: translateX(-50%);
-	display: flex;
-	gap: 16px;
-	z-index: 2;
-
-	@media (max-width: 1200px) {
-		bottom: 24px;
-	}
-	@media (max-width: 768px) {
-		bottom: 14px;
-		gap: 10px;
-		width: max-content;
-		max-width: 94%;
-	}
-}
-.topvisual__cta-btn {
-	padding: 14px 28px;
-	border: 1px solid var(--color-primary-dark);
-	border-radius: 999px;
-	background: #fff;
-	color: var(--color-primary-dark);
-	font-size: 16px;
-	font-weight: bold;
-	line-height: 1.2;
-	white-space: nowrap;
-	box-shadow: 0 4px 16px rgba(31, 78, 102, 0.18);
-	transition: background-color 0.2s, color 0.2s;
-
-	@media (max-width: 768px) {
-		padding: 10px 18px;
-		font-size: 14px;
-	}
-}
-.topvisual__cta-btn:hover {
-	background: var(--color-tint);
-}
-.topvisual__cta-btn--primary {
-	background: var(--color-primary-dark);
-	color: #fff;
-}
-.topvisual__cta-btn--primary:hover {
-	background: #12567F;
-	color: #fff;
-}
 
 /* メインフォト */
-.topvisual__photo {
-	position: absolute;
-	top: 0;
-	width: 100%;
-	height: 100%;
-}
-
-.topvisual__photo img {
-	position: absolute;
-	border-radius: 50%;
-	object-fit: cover;
-	
-	@media (max-width: 1200px) {
-		height: auto;
-		aspect-ratio: 1 / 1;
-	}
-}
-
-.topvisual__photo1 {
-	width: 290px;
-	height: 290px;
-	top: 45px;
-	left: 50px;
-	
-	@media (max-width: 1200px) {
-		width: 220px;
-		top: 0;
-		left: 80px;
-	}
-	@media (max-width: 768px) {
-		width: 26%;
-		left: 30px;
-	}
-}
-.topvisual__photo2 {
-	width: 380px;
-	top: 130px;
-	right: 50px;
-	
-	@media (max-width: 1200px) {
-		width: 300px;
-		top: 30px;
-		right: 40px;
-	}
-	@media (max-width: 768px) {
-		width: 35%;
-		right: 10px;
-	}
-}
-.topvisual__photo3 {
-	width: 200px;
-	height: 200px;
-	top: 490px;
-	left: 170px;
-
-	@media (max-width: 1200px) {
-		width: 180px;
-		top: auto;
-		bottom: 0;
-		left: 25%;
-	}
-	@media (max-width: 768px) {
-		width: 17%;
-		height: auto;
-		aspect-ratio: 1 / 1;
-		left: 5%;
-		bottom: 80px;
-	}
-}
 
 /* 満干時間 */
 .tidearea {
@@ -1307,10 +1241,13 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ヒーロー内の満干時間はカード状にして目立たせる */
 .topvisual .tidearea {
+	top: 150px;
+	right: 45px;
+	transform: translateY(50%);
 	padding: 14px 18px;
-	border: 1px solid var(--color-border);
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.94);
+	border: none;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.74);
 	box-shadow: 0 4px 16px rgba(31, 78, 102, 0.12);
 	font-size: 0.9rem;
 }
@@ -2384,7 +2321,7 @@ h1, h2, h3, h4, h5, h6 {
 		-webkit-text-size-adjust: 100%;
 		text-size-adjust: 100%;
 	}
-	.is-instagram .topvisual__title {
+	.is-instagram .hero-ja {
 		font-size: 16px !important;
 	}
 	
@@ -2637,14 +2574,10 @@ h1, h2, h3, h4, h5, h6 {
 
 	.sidebar__logo {
 		width: auto;
-		padding: 18px 0;
+		padding: 12px 0 6px 0;
 		text-align: left;
 	}
 
-	.sidebar__logo .logo__item {
-		width: 168px;
-		margin-left: 0;
-	}
 
 	.gnavi {
 		flex: 1;
@@ -2670,9 +2603,10 @@ h1, h2, h3, h4, h5, h6 {
 
 	.gnavi__item {
 		display: block;
-		padding: 10px 4px;
+		padding: 0px 0px;
 		background-image: none;
-		font-size: 17px;
+		font-size: 14px;
+		font-weight: 600;
 		letter-spacing: 0.06em;
 		text-align: center;
 	}
@@ -2693,7 +2627,6 @@ h1, h2, h3, h4, h5, h6 {
 		background: none;
 		color: var(--color-primary-dark);
 		font-weight: 700;
-		box-shadow: inset 0 -3px 0 var(--color-primary-dark);
 	}
 
 	.sidebar__instagram {
@@ -2701,8 +2634,8 @@ h1, h2, h3, h4, h5, h6 {
 	}
 
 	.sidebar__instagram img {
-		width: 30px;
-		height: 30px;
+		width: 24px;
+		height: 24px;
 	}
 
 	/* コンテンツ幅の上限（ヒーローは全幅のまま） */
@@ -2716,5 +2649,36 @@ h1, h2, h3, h4, h5, h6 {
 		width: min(1240px, calc(100% - 90px));
 		margin-left: auto;
 		margin-right: auto;
+	}
+}
+
+
+/**** トップページ専用：浮遊ピル型ヘッダー（PCのみ） ****/
+
+@media (min-width: 1201px) {
+
+	.page-top .sidebar {
+		position: fixed;
+		top: 16px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(1680px, calc(100% - 120px));
+		padding: 0 36px;
+		border-bottom: none;
+		border-radius: 60px;
+		box-shadow: 0 10px 30px rgba(23, 60, 90, 0.16);
+	}
+
+	.page-top .sidebar__logo {
+		padding: 10px 0 8px;
+	}
+
+	.page-top .gnavi__item {
+		font-weight: 700;
+	}
+
+	.page-top .sidebar__instagram img {
+		width: 26px;
+		height: 26px;
 	}
 }

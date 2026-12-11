@@ -19,7 +19,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/style.css?v=20261211-renew-1">
+	<link rel="stylesheet" href="assets/css/style.css?v=20261211-hero-1">
 	<link rel="canonical" href="https://yatsuhigata.com/">
 	<script type="application/ld+json">
 	{
@@ -58,7 +58,7 @@
 	</script>
 </head>
 
-<body>
+<body class="page-top">
 
 <!-- Wrapper -->
 <div class="wrapper">
@@ -74,8 +74,12 @@
 	</button>
 
 	<!-- ロゴ -->
-	<a href="./" class="sidebar__logo">
-		<img class="logo__item" src="assets/images/logo.png" alt="谷津干潟ナビ">
+	<a href="./" class="sidebar__logo" aria-label="谷津干潟ナビ トップへ">
+		<img class="logo__badge" src="assets/images/logo-badge.png" alt="">
+		<span class="logo__txt">
+			<span class="logo__en">YATSU-HIGATA NAVI</span>
+			<span class="logo__ja">谷津干潟ナビ</span>
+		</span>
 	</a>
 	
 	<!-- グローバルナビ -->
@@ -140,21 +144,11 @@
 			<span class="tidearea__time" data-tide-low>干潮　読み込み中</span>
 		</div>
 
-		<h1 class="topvisual__title" id="top-title" tabindex="-1">
-			街のすぐそばにある<br>
-			<span class="topvisual__space">豊かな自然</span>
+		<h1 class="topvisual__title" id="top-title" tabindex="-1" aria-label="つなぐ、谷津干潟。Connecting People, Connecting Tomorrow.">
+			<span class="hero-ja" aria-hidden="true">つなぐ、谷津干潟。</span>
+			<span class="hero-en" aria-hidden="true">Connecting People, Connecting Tomorrow.</span>
 		</h1>
 
-		<div class="topvisual__photo">
-			<img class="topvisual__photo1" src="assets/images/living_heron.jpg" alt="谷津干潟のアオサギ" width="800" height="600">
-			<img class="topvisual__photo2" src="assets/images/kv02.jpg" alt="街並みを背景にした谷津干潟の風景" width="382" height="382">
-			<img class="topvisual__photo3" src="assets/images/kv03.jpg" alt="谷津公園の紅葉" width="582" height="436">
-		</div>
-
-		<div class="topvisual__cta">
-			<a class="topvisual__cta-btn topvisual__cta-btn--primary" href="guide/first-visit.html">はじめての方へ</a>
-			<a class="topvisual__cta-btn" href="access/">アクセスを見る</a>
-		</div>
 	</section>
 
 	<!-- スマホ用の満干時間 -->
@@ -366,7 +360,11 @@
 <!-- フッター -->
 <footer class="footer">
 	<a href="./" class="footer__logo">
-		<img src="assets/images/logo.png" alt="谷津干潟ナビ">
+		<img class="logo__badge" src="assets/images/logo-badge.png" alt="">
+		<span class="logo__txt">
+			<span class="logo__en">YATSU-HIGATA NAVI</span>
+			<span class="logo__ja">谷津干潟ナビ</span>
+		</span>
 	</a>
 	<nav aria-label="フッターナビゲーション">
 	<ul class="footer__list">

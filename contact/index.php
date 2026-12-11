@@ -22,7 +22,7 @@ require __DIR__ . '/form.php';
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
 	<!-- メインCSS（最後に読み込むことでフォントが確実に適用される） -->
-	<link rel="stylesheet" href="../assets/css/style.css?v=20261211-renew-1">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261211-hero-1">
 	<link rel="stylesheet" href="../assets/css/contact.css?v=20261015-1">
 	
 	<!-- 外部JS -->
@@ -55,8 +55,12 @@ require __DIR__ . '/form.php';
 		</button>
 
 		<!-- ロゴ -->
-		<a href="../" class="sidebar__logo">
-			<img class="logo__item" src="../assets/images/logo.png" alt="谷津干潟ナビ">
+		<a href="../" class="sidebar__logo" aria-label="谷津干潟ナビ トップへ">
+			<img class="logo__badge" src="../assets/images/logo-badge.png" alt="">
+			<span class="logo__txt">
+				<span class="logo__en">YATSU-HIGATA NAVI</span>
+				<span class="logo__ja">谷津干潟ナビ</span>
+			</span>
 		</a>
 
 		<!-- グローバルナビ -->
@@ -202,7 +206,11 @@ require __DIR__ . '/form.php';
 	
 		<footer class="footer">
 			<a href="../" class="footer__logo">
-				<img src="../assets/images/logo.png" alt="谷津干潟ナビ">
+				<img class="logo__badge" src="../assets/images/logo-badge.png" alt="">
+				<span class="logo__txt">
+					<span class="logo__en">YATSU-HIGATA NAVI</span>
+					<span class="logo__ja">谷津干潟ナビ</span>
+				</span>
 			</a>
 			<nav aria-label="フッターナビゲーション">
 			<ul class="footer__list">
