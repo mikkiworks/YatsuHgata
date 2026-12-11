@@ -19,7 +19,7 @@
 	height: 60px;
 	border: 1px solid #fff;
 	border-radius: 4px;
-	background: #176da8;
+	background: var(--color-primary-dark);
 	color: #fff;
 	box-shadow: 0 2px 10px #0003;
 	font-size: 13px;
@@ -53,7 +53,7 @@ body.menu-open .back-to-top {
 	background: #105583;
 }
 .back-to-top:focus-visible {
-	outline: 3px solid #176da8;
+	outline: 3px solid var(--color-primary-dark);
 	outline-offset: 3px;
 }
 @media (max-width: 600px) {
@@ -71,6 +71,11 @@ body.menu-open .back-to-top {
 :root {
 	/* Colors */
 	--color-primary: #3992D5;
+	--color-primary-dark: #1769A3;
+	--color-primary-mid: #246B9F;
+	--color-sky: #79B7E2;
+	--color-tint: #EAF4FC;
+	--color-tint-strong: #D6E8F6;
 	--color-text-main: #000000;
 	--color-text-muted: #666666;
 	--color-bg-base: #F1F8FE;
@@ -280,7 +285,7 @@ h1, h2, h3, h4, h5, h6 {
 	position: relative;
 	display: block;
 	padding: 20px 0 20px 30px;
-	background-image: linear-gradient(to right, #DADADA 20%, rgba(255, 255, 255, 0) 0%);
+	background-image: linear-gradient(to right, #DADADA, #DADADA);
 	background-size: 5px 1px;
 	background-repeat: repeat-x;
 	background-position: top;
@@ -312,7 +317,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* 現在いるカテゴリ */
 .gnavi__item[aria-current="page"] {
-	background: #1769A3;
+	background: var(--color-primary-dark);
 	color: #fff;
 
 	& .gnavi__engtxt {
@@ -482,7 +487,7 @@ h1, h2, h3, h4, h5, h6 {
 	padding: 40px 24px;
 	border: 1px solid var(--color-border);
 	border-radius: 8px;
-	background-color: #EAF4FC;
+	background-color: var(--color-tint);
 	background-image: url(../images/bg_btn_wave.png);
 	background-repeat: no-repeat;
 	background-size: contain;
@@ -495,7 +500,7 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 .partner__cta:hover {
-	background-color: #dceffc;
+	background-color: var(--color-tint-strong);
 }
 .partner__cta-label {
 	display: block;
@@ -503,7 +508,7 @@ h1, h2, h3, h4, h5, h6 {
 	font-size: 24px;
 	font-weight: bold;
 	letter-spacing: 2px;
-	color: #1769A3;
+	color: var(--color-primary-dark);
 
 	@media (max-width: 768px) {
 		font-size: 20px;
@@ -520,7 +525,7 @@ h1, h2, h3, h4, h5, h6 {
 	display: inline-block;
 	padding: 12px 28px;
 	border-radius: 999px;
-	background: #1769A3;
+	background: var(--color-primary-dark);
 	color: #fff;
 	font-size: 15px;
 	font-weight: bold;
@@ -751,7 +756,7 @@ h1, h2, h3, h4, h5, h6 {
 	flex: 1;
 	padding: 10px 12px;
 	border-radius: 4px;
-	border: 1px solid #A0D6FF;
+	border: 1px solid var(--color-border);
     justify-content: center;
     align-items: center;
 	background: #fff;
@@ -766,9 +771,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .subnavi .active {
-	border: 1px solid #79b7e2;
-	background: #edf7fe;
-	color: #246b9f;
+	border: 1px solid var(--color-sky);
+	background: var(--color-tint);
+	color: var(--color-primary-mid);
 }
 
 
@@ -931,7 +936,7 @@ h1, h2, h3, h4, h5, h6 {
 .section__h3 {
 	margin: 0 0 30px 0;
 	padding-bottom: 12px;
-	border-bottom: 1px dotted var(--color-primary);
+	border-bottom: 1px solid var(--color-primary);
 	font-size: 20px;
 	font-weight: bold;
 	
@@ -1025,7 +1030,7 @@ h1, h2, h3, h4, h5, h6 {
 	position: relative;
 	flex: 0 0 140px;
 	padding: 12px;
-	border-bottom: 1px dotted #DADADA;
+	border-bottom: 1px solid #DADADA;
 	font-weight: bold;
 	color: #333;
 
@@ -1040,7 +1045,7 @@ h1, h2, h3, h4, h5, h6 {
 	min-width: 0;
 	margin: 0;
 	padding: 12px;
-	border-bottom: 1px dotted #DADADA;
+	border-bottom: 1px solid #DADADA;
 
 	@media (max-width: 1200px) {
 		flex: 1;
@@ -1071,7 +1076,7 @@ h1, h2, h3, h4, h5, h6 {
 
 
 .dotted-line-btm {
-	background-image: linear-gradient(to right, #DADADA 20%, rgba(255, 255, 255, 0) 0%);
+	background-image: linear-gradient(to right, #DADADA, #DADADA);
 	background-size: 5px 1px;
 	background-repeat: repeat-x;
 	background-position: bottom;
@@ -1172,10 +1177,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 .topvisual__cta-btn {
 	padding: 14px 28px;
-	border: 1px solid #1769A3;
+	border: 1px solid var(--color-primary-dark);
 	border-radius: 999px;
 	background: #fff;
-	color: #1769A3;
+	color: var(--color-primary-dark);
 	font-size: 16px;
 	font-weight: bold;
 	line-height: 1.2;
@@ -1189,10 +1194,10 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 .topvisual__cta-btn:hover {
-	background: #EAF4FC;
+	background: var(--color-tint);
 }
 .topvisual__cta-btn--primary {
-	background: #1769A3;
+	background: var(--color-primary-dark);
 	color: #fff;
 }
 .topvisual__cta-btn--primary:hover {
@@ -1318,9 +1323,9 @@ h1, h2, h3, h4, h5, h6 {
 		text-align: center;
 		margin: 12px 40px 18px;
 		padding: 8px 12px;
-		border: 1px solid #d6e8f6;
+		border: 1px solid var(--color-tint-strong);
 		border-radius: 4px;
-		background: #eaf4fc;
+		background: var(--color-tint);
 		color: #444;
 		font-size: 13px;
 		line-height: 1.6;
@@ -1382,7 +1387,7 @@ h1, h2, h3, h4, h5, h6 {
 .topblock__title {
 	margin: 0 0 12px 0;
 	padding: 0 0 24px 0;
-	border-bottom: 1px dotted var(--color-primary);
+	border-bottom: 1px solid var(--color-primary);
 	font-size: 22px;
 	font-weight: bold;
 	line-height: 1;
@@ -1529,7 +1534,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .news__item {
-	border-bottom: 1px dotted #ddd;
+	border-bottom: 1px solid #ddd;
 }
 .news__item:last-child {
 	border: none;
@@ -1567,7 +1572,7 @@ h1, h2, h3, h4, h5, h6 {
 	color: #28623d;
 }
 .news__cat--notice {
-	background: #e9f1fa;
+	background: var(--color-tint);
 	color: #2b587d;
 }
 .news__title {
@@ -1676,7 +1681,7 @@ h1, h2, h3, h4, h5, h6 {
 	flex: 1;
 	min-width: 0;
 	border-radius: 3px;
-	border: 1px solid #A0D6FF;
+	border: 1px solid var(--color-border);
 	background-color: #FFF;
 	background-image: url(../images/bg_btn_wave.png);
 	background-repeat: no-repeat;
@@ -1716,15 +1721,15 @@ h1, h2, h3, h4, h5, h6 {
 	box-sizing: border-box;
 	margin-bottom: 30px;
 	padding: 20px 24px;
-	border: 1px solid #79b7e2;
+	border: 1px solid var(--color-sky);
 	border-radius: 4px;
-	background: #edf7fe;
+	background: var(--color-tint);
 	color: var(--color-primary);
 	font-weight: bold;
 	transition: background-color 0.2s;
 
 	&:hover {
-		background: #dceffc;
+		background: var(--color-tint-strong);
 	}
 
 	&:focus-visible {
@@ -1772,19 +1777,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .topguide__item:nth-child(1) {
-	background: url(../images/top_guide_point.jpg) left center / cover no-repeat;
+	background: linear-gradient(to top, rgba(9, 38, 56, 0.62) 0%, rgba(9, 38, 56, 0.30) 45%, rgba(9, 38, 56, 0) 78%), url(../images/top_guide_point.jpg) left center / cover no-repeat;
 }
 
 .topguide__item:nth-child(2) {
-	background: url(../images/living_daisagi.jpg) center top / cover no-repeat;
+	background: linear-gradient(to top, rgba(9, 38, 56, 0.62) 0%, rgba(9, 38, 56, 0.30) 45%, rgba(9, 38, 56, 0) 78%), url(../images/living_daisagi.jpg) center top / cover no-repeat;
 }
 
 .topguide__item:nth-child(3) {
-	background: url(../images/point_east_02.jpg) center / cover no-repeat;
+	background: linear-gradient(to top, rgba(9, 38, 56, 0.62) 0%, rgba(9, 38, 56, 0.30) 45%, rgba(9, 38, 56, 0) 78%), url(../images/point_east_02.jpg) center / cover no-repeat;
 }
 
 .topguide__item:nth-child(4) {
-	background: url(../images/rose-garden-spring-202405.jpg) center / cover no-repeat;
+	background: linear-gradient(to top, rgba(9, 38, 56, 0.62) 0%, rgba(9, 38, 56, 0.30) 45%, rgba(9, 38, 56, 0) 78%), url(../images/rose-garden-spring-202405.jpg) center / cover no-repeat;
 }
 
 .topguide__link {
@@ -1799,12 +1804,6 @@ h1, h2, h3, h4, h5, h6 {
 	@media (max-width: 768px) {
 		font-size: 16px;
 	}
-}
-
-.topguide__item:nth-child(1) .topguide__link,
-.topguide__item:nth-child(4) .topguide__link {
-	color: #fff;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45);
 }
 
 /* カード全体のクリック領域とキーボードフォーカス */
@@ -1825,7 +1824,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .topguide__link:focus-visible::after {
-	outline: 3px solid #1769A3;
+	outline: 3px solid var(--color-primary-dark);
 	outline-offset: 4px;
 }
 
@@ -1900,7 +1899,7 @@ h1, h2, h3, h4, h5, h6 {
 .history {
 	position: relative;
 	padding: 0 0 30px 30px;
-	border-left: 1px solid #D9EAF8;
+	border-left: 1px solid var(--color-tint-strong);
 }
 
 .history::before {
@@ -1911,7 +1910,7 @@ h1, h2, h3, h4, h5, h6 {
 	height: 10px;
 	transform: translateX(-50%);
 	border-radius: 50%;
-	background-color: #D9EAF8;
+	background-color: var(--color-tint-strong);
 	content: "";
 }
 
@@ -1959,7 +1958,7 @@ h1, h2, h3, h4, h5, h6 {
 /* 参考資料 */
 .history__aside {
 	border-left: none;
-	border-top: 1px dotted #ddd;
+	border-top: 1px solid #ddd;
 	margin: 50px 0 60px 0;
 	padding: 50px 0 0 0;
 	
@@ -2084,7 +2083,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .page-anchor-navi a:hover {
-	background: #e3f1fc;
+	background: var(--color-tint);
 }
 
 .page-anchor-navi a:focus-visible {
@@ -2310,7 +2309,7 @@ h1, h2, h3, h4, h5, h6 {
 		right: 0;
 		width: 70px;
 		height: 70px;
-		background: #D6E8F6;
+		background: var(--color-tint-strong);
 		border: none;
 		cursor: pointer;
 		display: flex;
@@ -2562,29 +2561,29 @@ h1, h2, h3, h4, h5, h6 {
 
 /* イベント一覧の表示切り替え */
 .news-view-tools { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin: -20px 5% 16px; }
-.news-view-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid #79b7e2; border-radius: 4px; background: #fff; color: #246b9f; font: inherit; font-size: 14px; cursor: pointer; }
+.news-view-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-sky); border-radius: 4px; background: #fff; color: var(--color-primary-mid); font: inherit; font-size: 14px; cursor: pointer; }
 .news-view-toggle svg { flex: none; }
 .news-calendar[hidden], .news__list[hidden], .news-pagination[hidden] { display: none; }
 .news-calendar__controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 .news-calendar__controls h2 { margin: 0; font-size: 20px; }
 .news-calendar button { font: inherit; cursor: pointer; }
-.news-calendar__controls button { min-height: 44px; padding: 6px 12px; color: #246b9f; background: #edf7fe; border: 1px solid #79b7e2; border-radius: 4px; }
+.news-calendar__controls button { min-height: 44px; padding: 6px 12px; color: var(--color-primary-mid); background: var(--color-tint); border: 1px solid var(--color-sky); border-radius: 4px; }
 .news-calendar__help { font-size: 13px; margin: 12px 0; }
 .news-calendar__table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-.news-calendar__table th { padding: 8px 0; background: #edf7fe; }
-.news-calendar__table th:nth-child(6) { color: #246b9f; }
+.news-calendar__table th { padding: 8px 0; background: var(--color-tint); }
+.news-calendar__table th:nth-child(6) { color: var(--color-primary-mid); }
 .news-calendar__table th:nth-child(7) { color: #b33f47; }
-.news-calendar__table td { padding: 2px; border: 1px solid #dce8ef; height: 72px; vertical-align: top; }
+.news-calendar__table td { padding: 2px; border: 1px solid var(--color-tint-strong); height: 72px; vertical-align: top; }
 .news-calendar__table button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 68px; border: 2px solid transparent; border-radius: 4px; background: #fff; color: #333; }
 .news-calendar__table .has-events { background: #fff4d6; color: #76551d; }
-.news-calendar__table button[aria-pressed="true"] { border-color: #246b9f; }
+.news-calendar__table button[aria-pressed="true"] { border-color: var(--color-primary-mid); }
 .news-calendar__table button[aria-current="date"] > span { text-decoration: underline; text-underline-offset: 4px; font-weight: bold; }
 .news-calendar__table small { font-size: 12px; }
 .news-calendar__details { margin-top: 24px; }
 .news-calendar__details h3 { font-size: 18px; }
 .news-calendar__details ul { padding-left: 22px; }
 .news-calendar__details li { margin: 12px 0; }
-.news-calendar button:focus-visible, .news-view-toggle:focus-visible { outline: 3px solid #246b9f; outline-offset: 2px; }
+.news-calendar button:focus-visible, .news-view-toggle:focus-visible { outline: 3px solid var(--color-primary-mid); outline-offset: 2px; }
 @media (max-width: 600px) {
  .news-view-tools { margin: -8px 3% 16px; }
  .news-calendar__controls { gap: 6px; }
@@ -2595,7 +2594,7 @@ h1, h2, h3, h4, h5, h6 {
  .news-calendar__table small { font-size: 10px; }
 }
 
-.news-calendar__periods { margin-top: 32px; padding-top: 24px; border-top: 1px solid #dce8ef; }
+.news-calendar__periods { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-tint-strong); }
 .news-calendar__periods h3 { font-size: 18px; }
 .news-calendar__periods ul { padding-left: 22px; }
 .news-calendar__periods li { margin: 16px 0; }
