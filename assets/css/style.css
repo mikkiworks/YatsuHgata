@@ -113,7 +113,7 @@ body {
 	font-size: var(--font-size-base);
 	line-height: var(--line-height-base);
 	color: var(--color-text-main);
-	background-color: var(--color-bg-base);
+	background-color: #fff;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	min-height: 100vh;
@@ -549,6 +549,7 @@ h1, h2, h3, h4, h5, h6 {
 .footer {
 	position: relative;
 	padding-top: 80px;
+	border-top: 1px solid #E4EEF6;
 }
 .footer::before {
 	content: '';
@@ -818,16 +819,18 @@ h1, h2, h3, h4, h5, h6 {
 /* Wrapper系 */
 .content {
 	position: relative;
-	margin: 0 5% 70px 5%;
-	padding: 30px 50px;
-	background: #fff;
-	border-radius: 4px;
+	width: min(1240px, calc(100% - 90px));
+	margin: 0 auto 70px auto;
+	padding: 30px 0;
+	background: transparent;
+	border-radius: 0;
 	
 	@media (max-width: 1200px) {
-		padding: 20px 20px;
+		width: calc(100% - 80px);
+		padding: 20px 0;
 	}
 	@media (max-width: 768px) {
-		margin: 0 3% 70px 3%;
+		width: 94%;
 	}
 }
 .section {
@@ -1093,6 +1096,7 @@ h1, h2, h3, h4, h5, h6 {
 .topvisual {
 	position: relative;
 	overflow: hidden;
+	background: var(--color-bg-base);
 	height: 730px;
 	
 	@media (max-width: 1200px) {
@@ -1368,19 +1372,23 @@ h1, h2, h3, h4, h5, h6 {
 .topblock {
 	position: relative;
 	margin: 0 45px 50px 45px;
-	padding: 30px 40px 20px 40px;
-	background: #fff;
-	border-radius: 4px;
+	padding: 36px 0 10px 0;
+	background: transparent;
+	border-radius: 0;
 	
 	@media (max-width: 1200px) {
 		margin: 20px 40px 40px 40px;
-		padding: 20px;
+		padding: 24px 0 10px 0;
 		display: flex;
 		flex-direction: column;
 	}
 	@media (max-width: 768px) {
 		margin: 20px 3% 30px 3%;
 	}
+}
+
+.topblock + .topblock {
+	border-top: 1px solid #E4EEF6;
 }
 
 /* 見出し */
@@ -2600,3 +2608,113 @@ h1, h2, h3, h4, h5, h6 {
 .news-calendar__periods li { margin: 16px 0; }
 
 .news-calendar__period-date { margin: 0 0 4px; }
+
+
+/**** リニューアル：上部ヘッダーレイアウト（PCのみ） ****/
+
+@media (min-width: 1201px) {
+
+	.wrapper {
+		flex-direction: column;
+	}
+
+	/* サイドバーを上部ヘッダーとして使う */
+	.sidebar {
+		width: 100%;
+		height: auto;
+		position: sticky;
+		top: 0;
+		z-index: 1000;
+		display: flex;
+		align-items: center;
+		gap: 40px;
+		padding: 0 40px;
+		border-right: none;
+		border-bottom: 1px solid #ECECEC;
+		box-shadow: 0 2px 12px rgba(23, 105, 163, 0.08);
+		overflow: visible;
+	}
+
+	.sidebar__logo {
+		width: auto;
+		padding: 18px 0;
+		text-align: left;
+	}
+
+	.sidebar__logo .logo__item {
+		width: 168px;
+		margin-left: 0;
+	}
+
+	.gnavi {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 40px;
+	}
+
+	.gnavi ul {
+		flex: 1;
+		display: flex;
+		align-items: stretch;
+		justify-content: space-evenly;
+	}
+
+	.gnavi li {
+		border-top: none;
+	}
+
+	.gnavi li:last-child {
+		border-bottom: none;
+	}
+
+	.gnavi__item {
+		display: block;
+		padding: 10px 4px;
+		background-image: none;
+		font-size: 17px;
+		letter-spacing: 0.06em;
+		text-align: center;
+	}
+
+	.gnavi__item::after {
+		content: none;
+	}
+
+	.gnavi__engtxt {
+		display: block;
+		margin-bottom: 3px;
+		font-size: 10px;
+		color: var(--color-primary-dark);
+		letter-spacing: 2.5px;
+	}
+
+	.gnavi__item[aria-current="page"] {
+		background: none;
+		color: var(--color-primary-dark);
+		font-weight: 700;
+		box-shadow: inset 0 -3px 0 var(--color-primary-dark);
+	}
+
+	.sidebar__instagram {
+		margin: 0;
+	}
+
+	.sidebar__instagram img {
+		width: 30px;
+		height: 30px;
+	}
+
+	/* コンテンツ幅の上限（ヒーローは全幅のまま） */
+	.topblock {
+		width: min(1240px, calc(100% - 90px));
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.footer {
+		width: min(1240px, calc(100% - 90px));
+		margin-left: auto;
+		margin-right: auto;
+	}
+}

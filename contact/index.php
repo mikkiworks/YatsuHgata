@@ -22,7 +22,7 @@ require __DIR__ . '/form.php';
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
 	<!-- メインCSS（最後に読み込むことでフォントが確実に適用される） -->
-	<link rel="stylesheet" href="../assets/css/style.css?v=20261129-period-1">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261211-renew-1">
 	<link rel="stylesheet" href="../assets/css/contact.css?v=20261015-1">
 	
 	<!-- 外部JS -->
@@ -70,12 +70,6 @@ require __DIR__ . '/form.php';
 			</div>
 
 			<ul>
-				<li>
-					<a href="../" class="gnavi__item">
-						<span class="gnavi__engtxt" lang="en">HOME</span>
-						トップページ
-					</a>
-				</li>
 				<li>
 					<a href="../news/" class="gnavi__item">
 						<span class="gnavi__engtxt" lang="en">NEWS</span>
