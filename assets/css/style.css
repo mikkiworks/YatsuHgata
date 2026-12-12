@@ -2252,29 +2252,29 @@ h1, h2, h3, h4, h5, h6 {
 		position: fixed;
 		top: 0;
 		right: 0;
-		width: 70px;
-		height: 70px;
-		background: var(--color-tint-strong);
+		width: 56px;
+		height: 56px;
+		background: rgba(214, 232, 246, 0.75);
 		border: none;
 		cursor: pointer;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		gap: 8px;
+		gap: 7px;
 		z-index: 1001;
 	}
 
 	@media (max-width: 768px) {
-		width: 50px;
-		height: 50px;
-		gap: 6px;
+		width: 44px;
+		height: 44px;
+		gap: 5px;
 	}
 }
 
 .sidebar__toggle span {
 	@media (max-width: 1200px) {
-		width: 40px;
+		width: 32px;
 		height: 2px;
 		background-color: #333;
 		transition: all 0.3s ease;
@@ -2282,17 +2282,17 @@ h1, h2, h3, h4, h5, h6 {
 
 	@media (max-width: 768px) {
 		display: block;
-		width: 28px;
+		width: 24px;
 	}
 }
 
 .sidebar.is-open .sidebar__toggle span:nth-child(1) {
 	@media (max-width: 1200px) {
-		transform: translateY(12px) rotate(45deg);
+		transform: translateY(9px) rotate(45deg);
 	}
 
 	@media (max-width: 768px) {
-		transform: translateY(8px) rotate(45deg);
+		transform: translateY(7px) rotate(45deg);
 	}
 }
 
@@ -2305,7 +2305,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .sidebar.is-open .sidebar__toggle span:nth-child(3) {
 	@media (max-width: 1200px) {
-		transform: translateY(-8px) rotate(-45deg);
+		transform: translateY(-9px) rotate(-45deg);
+	}
+
+	@media (max-width: 768px) {
+		transform: translateY(-7px) rotate(-45deg);
 	}
 
 }
@@ -2680,5 +2684,33 @@ h1, h2, h3, h4, h5, h6 {
 	.page-top .sidebar__instagram img {
 		width: 26px;
 		height: 26px;
+	}
+}
+
+/**** トップページ：スマホ用ヘッダーの透明オーバーレイ（〜1200px） ****/
+
+@media (max-width: 1200px) {
+
+	.page-top .sidebar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		background: transparent;
+	}
+
+	.page-top .rightside {
+		margin-top: 0;
+	}
+
+	/* 写真の上ではロゴ文字を白くする（メニュー表示時は通常色） */
+	.page-top .sidebar:not(.is-open) .logo__ja {
+		color: #fff;
+		text-shadow: 0 1px 10px rgba(43, 20, 0, 0.45);
+	}
+
+	.page-top .sidebar:not(.is-open) .logo__en {
+		color: rgba(255, 255, 255, 0.92);
+		text-shadow: 0 1px 10px rgba(43, 20, 0, 0.45);
 	}
 }
