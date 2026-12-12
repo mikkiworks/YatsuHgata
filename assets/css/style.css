@@ -15,10 +15,10 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	width: 60px;
-	height: 60px;
+	width: 50px;
+	height: 50px;
 	border: 1px solid #fff;
-	border-radius: 4px;
+	border-radius: 50px;
 	background: var(--color-primary-dark);
 	color: #fff;
 	box-shadow: 0 2px 10px #0003;
@@ -45,9 +45,6 @@
 .back-to-top[hidden],
 body.menu-open .back-to-top {
 	display: none;
-}
-.back-to-top span:first-child {
-	font-size: 24px;
 }
 .back-to-top:hover {
 	background: #105583;
@@ -409,7 +406,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /**** 協力パートナー ****/
 .partner {
-	width: 80%;
+	width: min(80%, 1000px);
 	margin: 0 auto 70px auto;
     padding: 0;
 	
@@ -422,7 +419,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .partner__title {
-	margin: 0 0 30px 0;
+	margin: 0 0 40px 0;
 	text-align: center;
 	font-size: 22px;
 	font-weight: bold;
@@ -565,6 +562,11 @@ h1, h2, h3, h4, h5, h6 {
 	position: relative;
 	padding-top: 80px;
 	border-top: 1px solid #E4EEF6;
+}
+
+/* トップでは、協力パートナーの下の境界線を消す */
+.page-top .footer {
+	border-top: none;
 }
 .footer::before {
 	content: '';
@@ -836,7 +838,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Wrapper系 */
 .content {
 	position: relative;
-	width: min(1240px, calc(100% - 90px));
+	width: min(1240px, calc(100% - 180px));
 	margin: 0 auto 70px auto;
 	padding: 30px 0;
 	background: transparent;
@@ -1118,14 +1120,14 @@ h1, h2, h3, h4, h5, h6 {
 	background-size: cover;
 	background-position: center 55%;
 	height: 84vh;
-	min-height: 560px;
+	min-height: 660px;
 	max-height: 880px;
 	
 	@media (max-width: 1200px) {
 		height: 54vh;
 		min-height: 360px;
 		max-height: none;
-		margin: 0 0 40px 0;
+		margin: 0 0 12px 0;
 	}
 }
 .topvisual::after {
@@ -1134,8 +1136,8 @@ h1, h2, h3, h4, h5, h6 {
 	left: 0;
 	right: 0;
 	bottom: -1px;
-	height: 72px;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,58 C240,102 480,14 760,42 C1040,70 1240,28 1440,58 L1440,100 L0,100 Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat;
+	height: 60px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,54 C240,78 480,30 760,46 C1040,62 1240,36 1440,54 L1440,100 L0,100 Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat;
 	pointer-events: none;
 	z-index: 1;
 	
@@ -1270,12 +1272,22 @@ h1, h2, h3, h4, h5, h6 {
 		color: #444;
 		font-size: 13px;
 		line-height: 1.6;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
+	@media (max-width: 400px) {
+		font-size: 12px;
+		gap: 2px 10px;
 	}
 
 	@media (max-width: 768px) {
 		margin-right: 3%;
 		margin-left: 3%;
 	}
+}
+.top-tides > span {
+	white-space: nowrap;
 }
 
 .top-tides__title {
@@ -1308,19 +1320,19 @@ h1, h2, h3, h4, h5, h6 {
 /**** コンテンツ基本 ****/
 .topblock {
 	position: relative;
-	margin: 0 45px 50px 45px;
-	padding: 36px 0 10px 0;
+	margin: 0 45px 60px 45px;
+	padding: 60px 0 0 0;
 	background: transparent;
 	border-radius: 0;
 	
 	@media (max-width: 1200px) {
-		margin: 20px 40px 40px 40px;
-		padding: 24px 0 10px 0;
+		margin: 20px 40px 28px 40px;
+		padding: 32px 0 10px 0;
 		display: flex;
 		flex-direction: column;
 	}
 	@media (max-width: 768px) {
-		margin: 20px 3% 30px 3%;
+		margin: 20px 3% 28px 3%;
 	}
 }
 
@@ -1328,18 +1340,100 @@ h1, h2, h3, h4, h5, h6 {
 	border-top: 1px solid #E4EEF6;
 }
 
+/* PICK UPはヒーローに寄せる */
+.topblock--pickup {
+	padding-top: 16px;
+
+	@media (max-width: 1200px) {
+		margin-top: 0;
+		padding-top: 12px;
+	}
+
+	@media (max-width: 768px) {
+		margin-bottom: 4px;
+		padding-bottom: 0;
+	}
+}
+
+/* PICK UPでは掲載日を出さない（イベントの日付と紛らわしいため） */
+.news__list--pickup .news__item time {
+	display: none;
+}
+
+/* GUIDEの右上に鳥の背景（下層ページと共通のモチーフ） */
+.topblock--guide {
+	isolation: isolate;
+}
+
+.topblock--guide::before {
+	content: '';
+	position: absolute;
+	top: 24px;
+	right: 2%;
+	width: 130px;
+	aspect-ratio: 595 / 418;
+	background: url('../images/birds-background.svg') center / contain no-repeat;
+	opacity: 0.65;
+	pointer-events: none;
+	z-index: -1;
+
+	@media (max-width: 1200px) {
+		top: 20px;
+		width: 110px;
+	}
+
+	@media (max-width: 768px) {
+		display: none;
+	}
+}
+
+/* PICK UPの右上リンクは、見出しの位置に合わせて上げる */
+.topblock--pickup .topblock__rlink {
+	top: 30px;
+
+	@media (max-width: 1200px) {
+		top: 28px;
+	}
+}
+
+/* トップ：本文は見出しより左右2%内側に */
+.topblock .news__list--pickup,
+.topblock .topabout,
+.topblock .topabout__link,
+.topblock .topguide__text,
+.topblock .topguide__first-visit,
+.topblock .topguide__card,
+.topblock .topaccess {
+	margin-left: 2%;
+	margin-right: 2%;
+}
+
+.topblock .topabout,
+.topblock .topabout__link,
+.topblock .topguide__first-visit,
+.topblock .topguide__card,
+.topblock .topaccess {
+	width: auto;
+}
+
+.partner .partner__card,
+.partner .partner__text {
+	margin-left: 2%;
+	margin-right: 2%;
+}
+
 /* 見出し */
 .topblock__title {
-	margin: 0 0 12px 0;
+	margin: 0 0 40px 0;
 	padding: 0 0 24px 0;
 	border-bottom: 1px solid var(--color-primary);
 	font-size: 22px;
 	font-weight: bold;
 	line-height: 1;
 	letter-spacing: 2px;
-	
-	@media (max-width: 1200px) {
-		margin: 0 0 8px 0;
+
+	@media (max-width: 768px) {
+		margin: 0 0 20px 0;
 	}
 }
 .topblock__eng {
@@ -1358,8 +1452,8 @@ h1, h2, h3, h4, h5, h6 {
 /* 右上リンク */
 .topblock__rlink {
 	position: absolute;
-	top: 54px;
-	right: 40px;
+	top: 78px;
+	right: 0;
 	padding: 0 30px 0 0;
 	font-size: 14px;
 	font-weight: 700;
@@ -1368,15 +1462,12 @@ h1, h2, h3, h4, h5, h6 {
 	color: #333;
 	
 	@media (max-width: 1200px) {
-		top: 40px;
+		top: 48px;
 		right: 20px;
 	}
 	@media (max-width: 768px) {
-		position: relative;
-		top: -10px;
-		right: auto;
-		align-self: flex-end;
-		margin: -44px 0 20px 0;
+		top: 48px;
+		right: 0;
 	}
 }
 .topblock__rlink::after {
@@ -1387,14 +1478,11 @@ h1, h2, h3, h4, h5, h6 {
 	content: '\e5cc';
 	color: var(--color-primary);
 	font-size: 18px;
-	
+	transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 	
-.topblock__rlink:hover {
-	right: 34px;
-	@media (max-width: 1200px) {
-		right:20px;
-	}
+.topblock__rlink:hover::after {
+	transform: translateX(4px);
 }
 
 
@@ -1553,6 +1641,50 @@ h1, h2, h3, h4, h5, h6 {
 	margin-left: 0;
 }
 
+/* トップページ PICK UP：カード型（769px以上） */
+@media (min-width: 769px) {
+
+	.news__list--pickup {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 28px;
+		margin: 0 2%;
+	}
+
+	.news__list--pickup .news__item {
+		border-bottom: none;
+	}
+
+	.news__list--pickup a {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		height: 100%;
+		padding: 0;
+		border: 1px solid #E4EEF6;
+		border-radius: 12px;
+		overflow: hidden;
+		background: #fff;
+	}
+
+	.news__list--pickup .news__thumb {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		border-radius: 0;
+	}
+
+	.news__list--pickup .news__body {
+		padding: 14px 16px 16px;
+	}
+
+	.news__list--pickup .news__title {
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.55;
+	}
+}
+
 
 /**** TOP 谷津干潟とは ****/
 .topabout {
@@ -1560,7 +1692,7 @@ h1, h2, h3, h4, h5, h6 {
 	align-items: flex-start;
 	gap: 30px;
 	width: 100%;
-	margin: 24px 0 0 0;
+	margin: 0;
 
 	@media (max-width: 768px) {
 		flex-direction: column;
@@ -1584,8 +1716,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .topabout__img {
-	flex: 0 0 260px;
-	width: 260px;
+	flex: 0 0 300px;
+	width: 300px;
 	margin: 0 0 30px 0;
 	
 	@media (max-width: 768px) {
@@ -1598,6 +1730,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .topabout__img img {
 	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
 	border-radius: 4px;
 	
 	@media (max-width: 768px) {
@@ -1654,7 +1788,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /**** TOP 観察・散策ガイド ****/
 .topguide__text {
-	margin: 24px 0 24px 0;
+	margin: 0 0 28px 0;
 }
 
 .topguide__first-visit {
@@ -1664,8 +1798,8 @@ h1, h2, h3, h4, h5, h6 {
 	gap: 16px;
 	width: 100%;
 	box-sizing: border-box;
-	margin-bottom: 30px;
-	padding: 20px 24px;
+	margin-bottom: 36px;
+	padding: 26px 28px;
 	border: 1px solid var(--color-sky);
 	border-radius: 4px;
 	background: var(--color-tint);
@@ -1777,10 +1911,15 @@ h1, h2, h3, h4, h5, h6 {
 /**** TOP アクセス ****/
 .topaccess {
 	display: flex;
-	align-items: flex-start;
+	align-items: stretch;
 	gap: 30px;
 	width: 100%;
-	margin: 16px 0 0 0;
+	margin: 0;
+
+	@media (max-width: 1000px) {
+		flex-direction: column;
+		gap: 20px;
+	}
 
 	@media (max-width: 768px) {
 		flex-direction: column;
@@ -1800,8 +1939,14 @@ h1, h2, h3, h4, h5, h6 {
 	font-weight: 700;
 }
 .topaccess__title svg {
+	width: 26px;
+	height: 26px;
+	vertical-align: -4px;
+	margin-right: 7px;
+}
+.topaccess__title svg {
 	position: relative;
-	top: 6px;
+	top: 3px;
 	display: inline;
 }
 
@@ -1821,19 +1966,23 @@ h1, h2, h3, h4, h5, h6 {
 	flex: 0 0 320px;
 	width: 320px;
 	margin: 16px 0 0 0;
-	
-	@media (max-width: 1200px) {
+
+	@media (max-width: 1000px) {
+		flex: none;
 		width: 100%;
-	}
-	@media (max-width: 768px) {
-		flex: auto;
+		margin-top: 4px;
 	}
 }
 
 .topaccess__map iframe {
 	width: 100%;
+	height: 100%;
 	border-radius: 4px;
-	
+
+	@media (max-width: 1000px) {
+		height: 300px;
+	}
+
 	@media (max-width: 768px) {
 		height: 180px;
 	}
@@ -2340,9 +2489,7 @@ h1, h2, h3, h4, h5, h6 {
 	}
 	
 	.is-instagram .topblock__rlink {
-		top: -45px;
 		right: 0;
-		margin: -10px 0 0 0;
 		font-size: 10px;
 	}
 	.is-instagram .topblock__rlink::after {
@@ -2522,13 +2669,18 @@ h1, h2, h3, h4, h5, h6 {
 .news-calendar__table th { padding: 8px 0; background: var(--color-tint); }
 .news-calendar__table th:nth-child(6) { color: var(--color-primary-mid); }
 .news-calendar__table th:nth-child(7) { color: #b33f47; }
-.news-calendar__table td { padding: 2px; border: 1px solid var(--color-tint-strong); height: 72px; vertical-align: top; }
-.news-calendar__table button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 68px; border: 2px solid transparent; border-radius: 4px; background: #fff; color: #333; }
-.news-calendar__table .has-events { background: #fff4d6; color: #76551d; }
+.news-calendar__table td { padding: 2px; border: 1px solid var(--color-tint-strong); height: 92px; vertical-align: top; }
+.news-calendar__table button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; width: 100%; min-height: 88px; padding: 6px 8px; text-align: left; border: 2px solid transparent; border-radius: 4px; background: #fff; color: #333; }
+.news-calendar__day { font-weight: 600; }
+.news-calendar__table .news-calendar__cell-title { font-size: 11px; line-height: 1.4; font-weight: 600; color: var(--color-primary-dark); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.news-calendar__table .news-calendar__more { font-size: 10px; font-weight: 700; color: var(--color-primary-mid); }
+.news-calendar__table .news-calendar__count { display: none; }
+.news-calendar__table .has-events { background: var(--color-tint); color: #333; }
 .news-calendar__table button[aria-pressed="true"] { border-color: var(--color-primary-mid); }
-.news-calendar__table button[aria-current="date"] > span { text-decoration: underline; text-underline-offset: 4px; font-weight: bold; }
+.news-calendar__table button[aria-current="date"] .news-calendar__day { text-decoration: underline; text-underline-offset: 4px; font-weight: bold; }
 .news-calendar__table small { font-size: 12px; }
-.news-calendar__details { margin-top: 24px; }
+.news-calendar__body { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+.news-calendar__details { margin-top: 0; background: var(--color-tint); border-radius: 12px; padding: 20px 22px; }
 .news-calendar__details h3 { font-size: 18px; }
 .news-calendar__details ul { padding-left: 22px; }
 .news-calendar__details li { margin: 12px 0; }
@@ -2541,6 +2693,13 @@ h1, h2, h3, h4, h5, h6 {
  .news-calendar__table td { height: 54px; padding: 1px; }
  .news-calendar__table button { min-height: 54px; padding: 2px 0; font-size: 14px; }
  .news-calendar__table small { font-size: 10px; }
+ .news-calendar__table button { align-items: center; justify-content: center; text-align: center; }
+ .news-calendar__table .news-calendar__cell-title, .news-calendar__table .news-calendar__more { display: none; }
+ .news-calendar__table .news-calendar__count { display: block; }
+}
+@media (max-width: 1000px) {
+ .news-calendar__body { grid-template-columns: 1fr; gap: 0; }
+ .news-calendar__details { margin-top: 24px; }
 }
 
 .news-calendar__periods { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-tint-strong); }
@@ -2644,13 +2803,13 @@ h1, h2, h3, h4, h5, h6 {
 
 	/* コンテンツ幅の上限（ヒーローは全幅のまま） */
 	.topblock {
-		width: min(1240px, calc(100% - 90px));
+		width: min(1240px, calc(100% - 180px));
 		margin-left: auto;
 		margin-right: auto;
 	}
 
 	.footer {
-		width: min(1240px, calc(100% - 90px));
+		width: min(1240px, calc(100% - 180px));
 		margin-left: auto;
 		margin-right: auto;
 	}

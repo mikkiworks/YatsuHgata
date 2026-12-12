@@ -80,14 +80,25 @@ window.initNewsCalendar = async () => {
    const cell = body.rows[body.rows.length-1].insertCell();
    const day = slot-start+1;
    if (day<1 || day>days) continue;
-   const date = key(dateFor(month, day)); const count=onDate(date).length;
+   const date = key(dateFor(month, day)); const dayEvents=onDate(date); const count=dayEvents.length;
    const button=document.createElement('button');button.type='button';button.dataset.date=date;
    button.setAttribute('aria-label', `${Number(month.slice(5))}月${day}日、イベント${count}件`);
    button.setAttribute('aria-pressed', String(date===selected));
    if (date===today) button.setAttribute('aria-current','date');
-   button.innerHTML=`<span>${day}</span>${count ? `<small>${count}件</small>` : ''}`;
+   const daySpan=document.createElement('span');daySpan.className='news-calendar__day';daySpan.textContent=day;button.append(daySpan);
+   if(count){
+    const titleSpan=document.createElement('span');titleSpan.className='news-calendar__cell-title';
+    titleSpan.textContent=dayEvents[0].title.replace(/^(?:\d{4}年)?\d{1,2}月[^、]*、/, '');
+    button.append(titleSpan);
+    if(count>1){const more=document.createElement('small');more.className='news-calendar__more';more.textContent=`他${count-1}件`;button.append(more);}
+    const cnt=document.createElement('small');cnt.className='news-calendar__count';cnt.textContent=`${count}件`;button.append(cnt);
+   }
    if(count) button.classList.add('has-events');
-   button.addEventListener('click',()=>{ selected=date; render();panel.querySelector(`[data-date="${date}"]`).focus(); });
+   button.addEventListener('click',()=>{ selected=date; render();
+    panel.querySelector(`[data-date="${date}"]`).focus({preventScroll:true});
+    const detailsEl=panel.querySelector('.news-calendar__details'); const rect=detailsEl.getBoundingClientRect();
+    if(rect.top>=window.innerHeight||rect.bottom<=0){ detailsEl.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+   });
    cell.append(button);
   }
   const details=document.createElement('div');details.className='news-calendar__details';details.setAttribute('aria-live','polite');
@@ -104,7 +115,9 @@ window.initNewsCalendar = async () => {
    }
    details.append(ul);
   }
-  panel.append(controls,help,table,details);
+  const bodyWrap=document.createElement('div');bodyWrap.className='news-calendar__body';
+  bodyWrap.append(table,details);
+  panel.append(controls,help,bodyWrap);
   const monthStart = `${month}-01`;
   const monthEnd = key(last);
   const periods = events.filter(event => event.calendar === 'period' && event.start <= monthEnd && event.end >= monthStart);
