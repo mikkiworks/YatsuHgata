@@ -561,12 +561,6 @@ h1, h2, h3, h4, h5, h6 {
 .footer {
 	position: relative;
 	padding-top: 80px;
-	border-top: 1px solid #E4EEF6;
-}
-
-/* トップでは、協力パートナーの下の境界線を消す */
-.page-top .footer {
-	border-top: none;
 }
 .footer::before {
 	content: '';
@@ -849,7 +843,7 @@ h1, h2, h3, h4, h5, h6 {
 		padding: 20px 0;
 	}
 	@media (max-width: 768px) {
-		width: 94%;
+		width: calc(100% - 40px);
 	}
 }
 .section {
@@ -914,6 +908,14 @@ h1, h2, h3, h4, h5, h6 {
 		aspect-ratio: 4 / 2;
 		object-fit: cover;
 		object-position: center 40%;
+	}
+}
+
+/* 概要ページ「都市で自然を学べる場所」：PCでは写真を正方形に切り取り（縦位置写真のはみ出し防止） */
+@media (min-width: 769px) {
+	.section__imgarea--photo-first-sp img {
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
 	}
 }
 
@@ -1516,6 +1518,30 @@ h1, h2, h3, h4, h5, h6 {
 .news__status[hidden],
 .news__ended-notice[hidden] {
 	display: none;
+}
+
+/* MiKKiメモ：運営者の本音を短く添える部品（本文の最後・公式リンクの前） */
+.mikki-memo {
+	width: 90%;
+	margin: 26px auto 30px auto;
+	padding: 14px 18px 15px;
+	background: var(--color-tint);
+	border-radius: 10px;
+}
+
+.mikki-memo__title {
+	margin: 0 0 5px 0;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--color-primary-dark);
+}
+
+.mikki-memo__text {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.85;
+	color: #44566b;
 }
 
 .news__details {
@@ -2680,10 +2706,17 @@ h1, h2, h3, h4, h5, h6 {
 .news-calendar__table button[aria-current="date"] .news-calendar__day { text-decoration: underline; text-underline-offset: 4px; font-weight: bold; }
 .news-calendar__table small { font-size: 12px; }
 .news-calendar__body { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
-.news-calendar__details { margin-top: 0; background: var(--color-tint); border-radius: 12px; padding: 20px 22px; }
-.news-calendar__details h3 { font-size: 18px; }
-.news-calendar__details ul { padding-left: 22px; }
-.news-calendar__details li { margin: 12px 0; }
+.news-calendar__side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.news-calendar__details { margin-top: 0; background: #fff; border: 1px solid var(--color-tint-strong); border-radius: 12px; padding: 18px 20px 12px; }
+.news-calendar__details h3 { margin: 0 0 6px; padding-bottom: 10px; font-size: 19px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-tint-strong); }
+.news-calendar__details ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.news-calendar__details li { margin: 0; }
+.news-calendar__details li + li { border-top: 1px solid var(--color-tint); }
+.news-calendar__details li a { display: flex; align-items: center; gap: 9px; padding: 10px 6px; border-radius: 6px; color: #333; font-size: 15px; line-height: 1.6; text-decoration: none; transition: background 0.2s; }
+.news-calendar__details li a::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-sky); }
+.news-calendar__details li a::after { content: '\e5cc'; margin-left: auto; font-family: 'Material Symbols Outlined'; font-size: 18px; color: var(--color-primary-mid); }
+.news-calendar__details li a:hover { background: var(--color-tint); }
+.news-calendar__details > p { margin: 10px 0 8px; font-size: 14px; color: #66788c; }
 .news-calendar button:focus-visible, .news-view-toggle:focus-visible { outline: 3px solid var(--color-primary-mid); outline-offset: 2px; }
 @media (max-width: 600px) {
  .news-view-tools { margin: -8px 3% 16px; }
@@ -2702,12 +2735,17 @@ h1, h2, h3, h4, h5, h6 {
  .news-calendar__details { margin-top: 24px; }
 }
 
-.news-calendar__periods { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-tint-strong); }
-.news-calendar__periods h3 { font-size: 18px; }
-.news-calendar__periods ul { padding-left: 22px; }
-.news-calendar__periods li { margin: 16px 0; }
+.news-calendar__periods { background: #fff; border: 1px solid var(--color-tint-strong); border-radius: 12px; padding: 18px 20px 12px; }
+.news-calendar__periods h3 { margin: 0 0 6px; padding-bottom: 10px; font-size: 19px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-tint-strong); }
+.news-calendar__periods ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.news-calendar__periods li { margin: 0; padding: 10px 6px; }
+.news-calendar__periods li + li { border-top: 1px solid var(--color-tint); }
+.news-calendar__periods li a { color: #333; font-size: 15px; line-height: 1.6; text-decoration: none; }
+.news-calendar__periods li a:hover { color: var(--color-primary-dark); text-decoration: underline; }
+.news-calendar__periods li .news-calendar__help { margin: 6px 0 0; }
+.news-calendar__periods > p { margin: 10px 0 8px; font-size: 14px; color: #66788c; }
 
-.news-calendar__period-date { margin: 0 0 4px; }
+.news-calendar__period-date { margin: 0 0 3px; font-size: 13px; color: var(--color-primary-mid); }
 
 
 /**** リニューアル：上部ヘッダーレイアウト（PCのみ） ****/

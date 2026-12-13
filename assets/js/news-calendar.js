@@ -64,7 +64,7 @@ window.initNewsCalendar = async () => {
   controls.append(current);
   const help = document.createElement('p');
   help.className = 'news-calendar__help';
-  help.textContent = '件数のある日付を選ぶと、その日のイベントを表示します。期間開催・応募受付は下にまとめています。';
+  help.textContent = '件数のある日付を選ぶと、その日のイベントを表示します。期間開催・応募受付は右側（スマホでは下）にまとめています。';
   const table = document.createElement('table');
   table.className = 'news-calendar__table'; table.setAttribute('aria-labelledby', heading.id);
   const head = table.createTHead().insertRow();
@@ -102,7 +102,7 @@ window.initNewsCalendar = async () => {
    cell.append(button);
   }
   const details=document.createElement('div');details.className='news-calendar__details';details.setAttribute('aria-live','polite');
-  const title=document.createElement('h3');title.textContent=`${Number(selected.slice(5,7))}月${Number(selected.slice(8))}日のイベント`;
+  const title=document.createElement('h3');const selDow='日月火水木金土'[dateFor(selected.slice(0,7), Number(selected.slice(8))).getUTCDay()];title.textContent=`${Number(selected.slice(5,7))}月${Number(selected.slice(8))}日（${selDow}）のイベント`;
   details.append(title);
   const matches=onDate(selected);
   if(!matches.length){const p=document.createElement('p');p.textContent='この日に掲載されているイベントはありません。';details.append(p);}
@@ -110,13 +110,15 @@ window.initNewsCalendar = async () => {
    const ul=document.createElement('ul');
    for(const event of matches){
     const li=document.createElement('li');const a=document.createElement('a');
-    a.href=new URL(event.href,new URL('./',location.href)).href;a.textContent=event.title;
+    a.href=new URL(event.href,new URL('./',location.href)).href;a.textContent=event.title.replace(/^(?:\d{4}年)?\d{1,2}月[^、]*、/, '');
     li.append(a);ul.append(li);
    }
    details.append(ul);
   }
   const bodyWrap=document.createElement('div');bodyWrap.className='news-calendar__body';
-  bodyWrap.append(table,details);
+  const sideCol=document.createElement('div');sideCol.className='news-calendar__side';
+  sideCol.append(details);
+  bodyWrap.append(table,sideCol);
   panel.append(controls,help,bodyWrap);
   const monthStart = `${month}-01`;
   const monthEnd = key(last);
@@ -150,7 +152,7 @@ window.initNewsCalendar = async () => {
    }
    section.append(ul);
   }
-  panel.append(section);
+  sideCol.append(section);
  }
  async function show(value) {
   toggle.disabled=true;
