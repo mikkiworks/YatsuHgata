@@ -10,7 +10,8 @@
 .tides-table .is-saturday th { color: var(--color-primary-mid); }
 .tides-table .is-sunday th { color: #a63e3e; }
 .tides-table time { display: inline-block; white-space: nowrap; }
-.tides-table time + time { margin-left: 12px; }
+.tides-table time + time { margin-left: 6px; }
+.tides-table time + time::before { content: "／"; margin-right: 6px; }
 .tides-month-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0; }
 .tides-month-controls button, .tides-retry { border: 0; background: transparent; color: var(--color-primary-mid); font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; padding: 4px 8px; }
 .tides-month-controls button:disabled { color: #777; opacity: 0.5; cursor: default; }
@@ -19,10 +20,21 @@
 .tides-status:empty { display: none; }
 .tides-page button:focus-visible { outline: 2px solid var(--color-primary-mid); outline-offset: 2px; }
 @media (max-width: 768px) {
-	.tides-table { font-size: 14px; }
-	.tides-table th, .tides-table td { padding: 8px 4px; }
-	.tides-table time { display: block; }
-	.tides-table time + time { margin-left: 0; }
+	/* SPは表ではなく日ごとのカードで見せる */
+	.tides-table { display: block; font-size: 14.5px; }
+	.tides-table caption { display: block; }
+	.tides-table thead { display: none; }
+	.tides-table tbody { display: block; }
+	.tides-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; background: #fff; border: 1px solid var(--color-tint-strong); border-radius: 12px; padding: 12px 14px 13px; margin-bottom: 10px; }
+	.tides-table tbody th { grid-column: 1 / -1; padding: 0 0 7px; border-bottom: 1px solid var(--color-tint); text-align: left; font-size: 15.5px; font-weight: 700; color: var(--color-primary-dark); }
+	.tides-table td { padding: 2px 0 0; border-bottom: none; text-align: left; white-space: nowrap; }
+	.tides-table td::before { display: inline-block; font-size: 10.5px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 2px; margin-right: 7px; vertical-align: 2px; }
+	.tides-table td:nth-of-type(1)::before { content: "満潮"; background: var(--color-primary-dark); color: #fff; }
+	.tides-table td:nth-of-type(2)::before { content: "干潮"; background: var(--color-tint-strong); color: var(--color-primary-dark); }
+	.tides-table time { display: inline-block; }
+	.tides-table time + time { margin-left: 4px; }
+	.tides-table time + time::before { content: "／"; margin-right: 4px; }
+	.tides-table .is-today { background: var(--color-tint); border-color: var(--color-primary-mid); }
 	.tides-month-controls strong { font-size: 16px; }
 }
 
@@ -37,7 +49,7 @@
 	.tides-cal__table th.is-sunday { color: #a63e3e; }
 	.tides-cal__table th.is-saturday { color: var(--color-primary-mid); }
 	.tides-cal__table td { border: 1px solid var(--color-tint-strong); vertical-align: top; padding: 7px 9px 9px; height: 88px; }
-	.tides-cal__table td.is-today { background: var(--color-tint); }
+	.tides-cal__table td.is-today { background: #dcecf8; }
 	.tides-cal__blank { background: #f7fafc; }
 	.tides-cal__day { display: block; font-weight: 700; font-size: 14px; color: var(--color-primary-dark); margin-bottom: 4px; }
 	.tides-cal__table td.is-saturday .tides-cal__day { color: var(--color-primary-mid); }
@@ -50,4 +62,22 @@
 	.tides-cal__label--low { background: var(--color-tint-strong); color: var(--color-primary-dark); }
 	.tides-cal__times time { white-space: nowrap; }
 	.tides-cal__none { color: #66788c; }
+}
+
+/* 週間ストリップ（PCのみ。SP・タブレットはリスト表） */
+.tides-week { display: none; }
+@media (min-width: 1001px) {
+	.tides-table--week { display: none; }
+	.tides-week { display: block; }
+	.tides-week__table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; }
+	.tides-week__table caption { text-align: left; font-size: 14px; margin-bottom: 10px; }
+	.tides-week__table th, .tides-week__table td { padding: 10px 6px; border: 1px solid var(--color-tint-strong); text-align: center; }
+	.tides-week__table thead th { background: var(--color-tint); color: var(--color-primary-dark); font-weight: 700; }
+	.tides-week__table thead th.is-saturday { color: var(--color-primary-mid); }
+	.tides-week__table thead th.is-sunday { color: #a63e3e; }
+	.tides-week__table thead th.is-today { background: var(--color-primary-dark); color: #fff; }
+	.tides-week__table tbody th { background: var(--color-tint); color: var(--color-primary-dark); font-weight: 700; width: 64px; }
+	.tides-week__table td.is-today { background: #dcecf8; }
+	.tides-week__table time { white-space: nowrap; }
+	.tides-week__none { color: #66788c; }
 }

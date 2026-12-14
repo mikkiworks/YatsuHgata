@@ -98,12 +98,12 @@ function fillCalendar(root, container, keys, days, today) {
 	table.append(caption);
 	const thead = root.createElement('thead');
 	const headRow = root.createElement('tr');
-	['日', '月', '火', '水', '木', '金', '土'].forEach((name, index) => {
+	['月', '火', '水', '木', '金', '土', '日'].forEach((name, index) => {
 		const th = root.createElement('th');
 		th.scope = 'col';
 		th.textContent = name;
-		if (index === 0) th.classList.add('is-sunday');
-		if (index === 6) th.classList.add('is-saturday');
+		if (index === 5) th.classList.add('is-saturday');
+		if (index === 6) th.classList.add('is-sunday');
 		headRow.append(th);
 	});
 	thead.append(headRow);
@@ -115,7 +115,7 @@ function fillCalendar(root, container, keys, days, today) {
 		blank.className = 'tides-cal__blank';
 		return blank;
 	};
-	const firstWeekday = new Date(`${keys[0]}T12:00:00+09:00`).getUTCDay();
+	const firstWeekday = (new Date(`${keys[0]}T12:00:00+09:00`).getUTCDay() + 6) % 7;
 	for (let i = 0; i < firstWeekday; i++) row.append(blankCell());
 	for (const key of keys) {
 		if (row.children.length === 7) { tbody.append(row); row = root.createElement('tr'); }
@@ -141,7 +141,7 @@ function fillCalendar(root, container, keys, days, today) {
 			if (!events) { times.textContent = 'データなし'; times.classList.add('tides-cal__none'); }
 			else if (!events.length) { times.textContent = 'なし'; times.classList.add('tides-cal__none'); }
 			else events.forEach(({ time }, index) => {
-				if (index) times.append(' ');
+				if (index) times.append(' ／ ');
 				const item = root.createElement('time');
 				item.dateTime = `${key}T${time}:00+09:00`;
 				item.textContent = time;
@@ -158,12 +158,66 @@ function fillCalendar(root, container, keys, days, today) {
 	container.replaceChildren(table);
 }
 
+
+function fillWeekStrip(root, container, keys, days, today) {
+	const table = root.createElement('table');
+	table.className = 'tides-week__table';
+	const caption = root.createElement('caption');
+	caption.textContent = '今日から7日分の満潮・干潮（日本時間）';
+	table.append(caption);
+	const thead = root.createElement('thead');
+	const headRow = root.createElement('tr');
+	const corner = root.createElement('th');
+	corner.scope = 'col';
+	headRow.append(corner);
+	for (const key of keys) {
+		const weekday = new Date(`${key}T12:00:00+09:00`).getUTCDay();
+		const th = root.createElement('th');
+		th.scope = 'col';
+		th.textContent = `${Number(key.slice(5, 7))}/${Number(key.slice(8))}（${'日月火水木金土'[weekday]}）${key === today ? ' 今日' : ''}`;
+		if (weekday === 0) th.classList.add('is-sunday');
+		if (weekday === 6) th.classList.add('is-saturday');
+		if (key === today) th.classList.add('is-today');
+		headRow.append(th);
+	}
+	thead.append(headRow);
+	table.append(thead);
+	const tbody = root.createElement('tbody');
+	for (const [kind, labelText] of [['high', '満潮'], ['low', '干潮']]) {
+		const row = root.createElement('tr');
+		const heading = root.createElement('th');
+		heading.scope = 'row';
+		heading.textContent = labelText;
+		row.append(heading);
+		for (const key of keys) {
+			const cell = root.createElement('td');
+			if (key === today) cell.classList.add('is-today');
+			const events = days[key]?.[kind];
+			if (!events) { cell.textContent = 'データなし'; cell.classList.add('tides-week__none'); }
+			else if (!events.length) { cell.textContent = 'なし'; cell.classList.add('tides-week__none'); }
+			else events.forEach(({ time }, index) => {
+				if (index) cell.append(' ／ ');
+				const item = root.createElement('time');
+				item.dateTime = `${key}T${time}:00+09:00`;
+				item.textContent = time;
+				cell.append(item);
+			});
+			row.append(cell);
+		}
+		tbody.append(row);
+	}
+	table.append(tbody);
+	container.replaceChildren(table);
+}
+
 	async function renderWeek() {
 		find('week-status').textContent = '読み込み中です。';
 		find('week-retry').hidden = true;
 		try {
 			const days = await getDays(week);
 			fillTable(find('week-body'), week, days);
+			const strip = find('week-strip');
+			if (strip) fillWeekStrip(root, strip, week, days, today);
 			find('week-status').textContent = week.some((key) => !days[key]) ? 'データの収録範囲外など、表示できない日があります。' : '';
 		} catch {
 			find('week-status').textContent = '満干時間を取得できませんでした。再読み込みしてください。';
