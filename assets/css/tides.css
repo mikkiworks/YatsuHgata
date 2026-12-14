@@ -5,7 +5,7 @@
 .tides-table thead { background: var(--color-tint); color: #333; }
 .tides-table th:first-child { width: 30%; }
 .tides-table tbody th { font-weight: normal; }
-.tides-table .is-today { background: #fff4d6; }
+.tides-table .is-today { background: var(--color-tint); }
 .tides-table .is-today th { font-weight: bold; }
 .tides-table .is-saturday th { color: var(--color-primary-mid); }
 .tides-table .is-sunday th { color: #a63e3e; }
@@ -24,4 +24,30 @@
 	.tides-table time { display: block; }
 	.tides-table time + time { margin-left: 0; }
 	.tides-month-controls strong { font-size: 16px; }
+}
+
+/* 月間カレンダー（PCのみ。SP・タブレットはリスト表） */
+.tides-cal { display: none; }
+@media (min-width: 1001px) {
+	.tides-table--month { display: none; }
+	.tides-cal { display: block; }
+	.tides-cal__table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+	.tides-cal__table caption { text-align: left; font-size: 14px; margin-bottom: 10px; }
+	.tides-cal__table th { padding: 8px 0; background: var(--color-tint); color: #333; font-weight: 600; }
+	.tides-cal__table th.is-sunday { color: #a63e3e; }
+	.tides-cal__table th.is-saturday { color: var(--color-primary-mid); }
+	.tides-cal__table td { border: 1px solid var(--color-tint-strong); vertical-align: top; padding: 7px 9px 9px; height: 88px; }
+	.tides-cal__table td.is-today { background: var(--color-tint); }
+	.tides-cal__blank { background: #f7fafc; }
+	.tides-cal__day { display: block; font-weight: 700; font-size: 14px; color: var(--color-primary-dark); margin-bottom: 4px; }
+	.tides-cal__table td.is-saturday .tides-cal__day { color: var(--color-primary-mid); }
+	.tides-cal__table td.is-sunday .tides-cal__day { color: #a63e3e; }
+	.tides-cal__table td.is-today .tides-cal__day { text-decoration: underline; text-underline-offset: 3px; }
+	.tides-cal__line { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; line-height: 1.55; }
+	.tides-cal__line + .tides-cal__line { margin-top: 2px; }
+	.tides-cal__label { flex: none; font-size: 10.5px; font-weight: 700; line-height: 1.7; padding: 0 5px; border-radius: 2px; }
+	.tides-cal__label--high { background: var(--color-primary-dark); color: #fff; }
+	.tides-cal__label--low { background: var(--color-tint-strong); color: var(--color-primary-dark); }
+	.tides-cal__times time { white-space: nowrap; }
+	.tides-cal__none { color: #66788c; }
 }

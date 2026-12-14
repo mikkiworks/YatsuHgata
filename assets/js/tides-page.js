@@ -89,6 +89,75 @@ export async function setupTidePage(root = document, now = new Date(), fetcher =
 		body.replaceChildren(fragment);
 	}
 
+
+function fillCalendar(root, container, keys, days, today) {
+	const table = root.createElement('table');
+	table.className = 'tides-cal__table';
+	const caption = root.createElement('caption');
+	caption.textContent = `${Number(keys[0].slice(0, 4))}年${Number(keys[0].slice(5, 7))}月の満潮・干潮カレンダー（日本時間）`;
+	table.append(caption);
+	const thead = root.createElement('thead');
+	const headRow = root.createElement('tr');
+	['日', '月', '火', '水', '木', '金', '土'].forEach((name, index) => {
+		const th = root.createElement('th');
+		th.scope = 'col';
+		th.textContent = name;
+		if (index === 0) th.classList.add('is-sunday');
+		if (index === 6) th.classList.add('is-saturday');
+		headRow.append(th);
+	});
+	thead.append(headRow);
+	table.append(thead);
+	const tbody = root.createElement('tbody');
+	let row = root.createElement('tr');
+	const blankCell = () => {
+		const blank = root.createElement('td');
+		blank.className = 'tides-cal__blank';
+		return blank;
+	};
+	const firstWeekday = new Date(`${keys[0]}T12:00:00+09:00`).getUTCDay();
+	for (let i = 0; i < firstWeekday; i++) row.append(blankCell());
+	for (const key of keys) {
+		if (row.children.length === 7) { tbody.append(row); row = root.createElement('tr'); }
+		const weekday = new Date(`${key}T12:00:00+09:00`).getUTCDay();
+		const cell = root.createElement('td');
+		if (weekday === 0) cell.classList.add('is-sunday');
+		if (weekday === 6) cell.classList.add('is-saturday');
+		if (key === today) { cell.classList.add('is-today'); cell.setAttribute('aria-current', 'date'); }
+		const day = root.createElement('span');
+		day.className = 'tides-cal__day';
+		day.textContent = key === today ? `${Number(key.slice(8))} 今日` : `${Number(key.slice(8))}`;
+		cell.append(day);
+		for (const [kind, labelText] of [['high', '満'], ['low', '干']]) {
+			const line = root.createElement('div');
+			line.className = 'tides-cal__line';
+			const tag = root.createElement('span');
+			tag.className = `tides-cal__label tides-cal__label--${kind}`;
+			tag.textContent = labelText;
+			line.append(tag);
+			const times = root.createElement('span');
+			times.className = 'tides-cal__times';
+			const events = days[key]?.[kind];
+			if (!events) { times.textContent = 'データなし'; times.classList.add('tides-cal__none'); }
+			else if (!events.length) { times.textContent = 'なし'; times.classList.add('tides-cal__none'); }
+			else events.forEach(({ time }, index) => {
+				if (index) times.append(' ');
+				const item = root.createElement('time');
+				item.dateTime = `${key}T${time}:00+09:00`;
+				item.textContent = time;
+				times.append(item);
+			});
+			line.append(times);
+			cell.append(line);
+		}
+		row.append(cell);
+	}
+	while (row.children.length < 7) row.append(blankCell());
+	tbody.append(row);
+	table.append(tbody);
+	container.replaceChildren(table);
+}
+
 	async function renderWeek() {
 		find('week-status').textContent = '読み込み中です。';
 		find('week-retry').hidden = true;
@@ -111,12 +180,15 @@ export async function setupTidePage(root = document, now = new Date(), fetcher =
 		find('month-prev').disabled = month <= FIRST_MONTH;
 		find('month-next').disabled = month >= LAST_MONTH;
 		find('month-body').replaceChildren();
+		find('month-cal')?.replaceChildren();
 		find('month-status').textContent = '読み込み中です。';
 		find('month-retry').hidden = true;
 		try {
 			const days = await getDays(keys);
 			if (request !== monthRequest) return;
 			fillTable(find('month-body'), keys, days);
+			const cal = find('month-cal');
+			if (cal) fillCalendar(root, cal, keys, days, today);
 			find('month-status').textContent = keys.some((key) => !days[key]) ? 'データがない日があります。' : '';
 		} catch {
 			if (request !== monthRequest) return;

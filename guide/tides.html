@@ -19,8 +19,8 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/style.css?v=20261213-margin-1">
-	<link rel="stylesheet" href="../assets/css/tides.css?v=20261201-1">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261214-tag-1">
+	<link rel="stylesheet" href="../assets/css/tides.css?v=20261214-1">
 	<link rel="canonical" href="https://yatsuhigata.com/guide/tides.html">
 	<script type="application/ld+json">
 	{
@@ -32,7 +32,7 @@
 	</script>
 	<script src="../assets/js/main.js" defer></script>
 	<script src="../assets/js/site-motion.js?v=20261120-1" defer></script>
-	<script type="module" src="../assets/js/tides-page.js?v=20261023-1"></script>
+	<script type="module" src="../assets/js/tides-page.js?v=20261214-1"></script>
 	<!-- 自分のブラウザをGA4の計測から除外（analytics_off=1で登録、0で解除） -->
 	<script>
 	  (() => {
@@ -182,11 +182,12 @@
 				</div>
 				<p class="tides-status" data-month-status role="status">読み込み中です。</p>
 				<button type="button" class="tides-retry" data-month-retry hidden>再読み込み</button>
-				<table class="tides-table">
+				<table class="tides-table tides-table--month">
 					<caption data-month-caption>月ごとの満潮・干潮（日本時間）</caption>
 					<thead><tr><th scope="col">日付</th><th scope="col">満潮</th><th scope="col">干潮</th></tr></thead>
 					<tbody data-month-body></tbody>
 				</table>
+				<div class="tides-cal" data-month-cal></div>
 			</section>
 			<p class="tides-note">「なし」は、その日に該当する満潮・干潮がないことを示します。データの収録範囲は2026年1月〜2027年12月です。</p>
 			<noscript><p class="section__text">一覧の表示にはJavaScriptが必要です。<a href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=QL">気象庁「千葉」潮位表</a>でも確認できます。</p></noscript>
