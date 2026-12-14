@@ -35,22 +35,6 @@
 			}
 		}, { threshold: 0 });
 
-		document.querySelectorAll('.topvisual__photo > img').forEach((element, index) => {
-			const animation = element.animate([
-				{ opacity: 0, translate: '0 6px' },
-				{ opacity: 1, translate: '0 0' }
-			], {
-				duration: 1000,
-				delay: index * 300,
-				easing: 'ease-out',
-				fill: 'both'
-			});
-			animations.set(element, animation);
-			animation.onfinish = () => show(element);
-		});
-		document.querySelectorAll('.topvisual__title').forEach((element) => {
-			animate(element, 6, 1200, false, 1600);
-		});
 		document.querySelectorAll('main .pagetitle, main .tidearea, .top-tides').forEach((element) => {
 			animate(element, 6, 800);
 		});

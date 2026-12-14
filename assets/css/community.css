@@ -20,7 +20,7 @@
 	border: 1px solid #69b2ff;
 	border-radius: 999px;
 	background: var(--color-bg-base);
-	color: var(--color-primary);
+	color: var(--color-primary-mid);
 	font: inherit;
 	text-align: center;
 	cursor: pointer;
@@ -125,7 +125,7 @@
 }
 
 .community-card__links a {
-	color: var(--color-primary);
+	color: var(--color-primary-mid);
 }
 
 .community-card__links a[target="_blank"]::after {
