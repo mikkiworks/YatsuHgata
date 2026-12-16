@@ -89,13 +89,7 @@ require __DIR__ . '/form.php';
 				<li>
 					<a href="../guide/" class="gnavi__item">
 						<span class="gnavi__engtxt" lang="en">GUIDE</span>
-						散策ガイド
-					</a>
-				</li>
-				<li>
-					<a href="../community/" class="gnavi__item">
-						<span class="gnavi__engtxt" lang="en">COMMUNITY</span>
-						地域のつながり
+						観察・散策ガイド
 					</a>
 				</li>
 				<li>

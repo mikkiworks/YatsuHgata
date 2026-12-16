@@ -9,8 +9,7 @@ const projectRoot = resolve(scriptDirectory, '..');
 const navigationItems = [
 	{ key: 'news', href: 'news/', english: 'NEWS', label: '最新情報' },
 	{ key: 'about', href: 'about/', english: 'ABOUT', label: '谷津干潟とは' },
-	{ key: 'guide', href: 'guide/', english: 'GUIDE', label: '散策ガイド' },
-	{ key: 'community', href: 'community/', english: 'COMMUNITY', label: '地域のつながり' },
+	{ key: 'guide', href: 'guide/', english: 'GUIDE', label: '観察・散策ガイド' },
 	{ key: 'access', href: 'access/', english: 'ACCESS', label: 'アクセス' },
 	{ key: 'contact', href: 'contact/', english: 'CONTACT', label: 'お問い合わせ' }
 ];
