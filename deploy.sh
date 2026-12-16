@@ -42,7 +42,7 @@ for FILE in $CHANGED_FILES
 do
   # 公開不要ファイルは除外
   case "$FILE" in
-    .git/*|.gitignore|.DS_Store|deploy.sh|jsconfig.json)
+    .git/*|.gitignore|.DS_Store|deploy.sh|jsconfig.json|.agents/*|.agent/*|.gemini/*|AGENTS.md|*/AGENTS.md)
       echo "Skip: $FILE"
       continue
       ;;
