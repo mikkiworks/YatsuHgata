@@ -1063,6 +1063,37 @@ h1, h2, h3, h4, h5, h6 {
 		color: var(--color-primary);
 	}
 }
+ol.subpage__list {
+	counter-reset: subpage-step;
+}
+ol.subpage__list > .subpage__list-item {
+	position: relative;
+	margin: 0 0 16px 0;
+	padding-left: 34px;
+	counter-increment: subpage-step;
+
+	&::before {
+		content: counter(subpage-step);
+		position: absolute;
+		left: 0;
+		top: 2px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin: 0;
+		border-radius: 50%;
+		background: var(--color-primary);
+		color: #fff;
+		font-size: 13px;
+		font-weight: 700;
+		line-height: 1;
+	}
+}
+.subpage__list + .section__text {
+	margin-top: 20px;
+}
 .subpage__list + .section__h3 {
 	margin-top: 60px;
 }

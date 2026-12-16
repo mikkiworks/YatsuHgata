@@ -140,6 +140,8 @@
 
 #course .section__imgarea img {
 	display: block;
+	margin-inline: auto;
+	border: 1px solid var(--color-border);
 }
 
 #course figcaption {

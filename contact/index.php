@@ -29,6 +29,23 @@ require __DIR__ . '/form.php';
 	<script src="../assets/js/main.js" defer></script>
 	<script src="../assets/js/site-motion.js?v=20261120-1" defer></script>
 
+	<!-- 自分のブラウザをGA4の計測から除外（analytics_off=1で登録、0で解除） -->
+	<script>
+	  (() => {
+	    const measurementId = 'G-1NTGB4XW62';
+	    const storageKey = 'yatsuhigata_ga_exclude';
+	    const setting = new URLSearchParams(location.search).get('analytics_off');
+	    let excluded = setting === '1';
+	    try {
+	      if (setting === '1') localStorage.setItem(storageKey, '1');
+	      if (setting === '0') localStorage.removeItem(storageKey);
+	      excluded = excluded || (setting !== '0' && localStorage.getItem(storageKey) === '1');
+	    } catch (error) {
+	      // 保存できない場合も、このページで指定した除外は有効にする。
+	    }
+	    if (excluded) window[`ga-disable-${measurementId}`] = true;
+	  })();
+	</script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1NTGB4XW62"></script>
 	<script>
@@ -144,7 +161,7 @@ require __DIR__ . '/form.php';
 					<input type="hidden" name="token" value="<?= contact_escape($token) ?>">
 					<div class="form-trap" aria-hidden="true"><label>この項目は空欄のままにしてください<input type="text" name="website_check" tabindex="-1" autocomplete="off"></label></div>
 					<p class="catch" id="form-intro">
-						谷津干潟ナビへのご意見・ご感想、掲載内容の訂正、掲載に関するお問い合わせは、こちらからお寄せください。<br>
+						谷津干潟ナビへのご意見・ご感想、掲載内容の訂正、協力パートナーやWeb制作・更新のご相談などは、こちらからお寄せください。<br>
 						当サイトは個人が運営する非公式の地域情報サイトです。施設の利用やイベントについては、各施設へ直接お問い合わせください。
 					</p>
 					<p class="form__text" id="form-required">
@@ -171,7 +188,7 @@ require __DIR__ . '/form.php';
                 		<textarea name="message" maxlength="5000" rows="5" placeholder="ご自由にご記入ください" required><?= contact_escape($values['message']) ?></textarea>
 					</label>
 					<p class="form__text">
-						ご入力いただいた情報は、お問い合わせへの対応に利用します。個人情報の取り扱いについては、<a href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー（別タブで開きます）</a>をご確認ください。
+						ご入力いただいた情報は、お問い合わせへの対応に利用します。個人情報の取り扱いについては、<a href="../privacy/" target="_blank" rel="noopener noreferrer">プライバシーポリシー（別タブで開きます）</a>をご確認ください。
 					</p>
 					<div class="form-submit">
 						<button type="submit" name="action" value="confirm" class="c-button">確認画面へ</button>
