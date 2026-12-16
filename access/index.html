@@ -19,7 +19,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../assets/css/style.css?v=20261216-nav-9">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261216-access-2">
 	<link rel="stylesheet" href="../assets/css/first-visit.css?v=20261119-3">
 	<link rel="canonical" href="https://yatsuhigata.com/access/">
 	<script type="application/ld+json">
@@ -150,13 +150,14 @@
 		<article class="content">
 	
 			<section class="section">
-				<p class="section__text small">
+				<p class="section__text">
 					谷津干潟へのアクセス方法を、電車・バス・車別に紹介します。車で訪れる場合は、無料の谷津干潟公園駐車場を利用できます。
 				</p>
 
-				<div class="section__imgarea center">
-                	<img src="../assets/images/access_top.jpg" alt="谷津干潟と南船橋駅・自然観察センター周辺の地図">
-            	</div>
+				<figure class="access-map">
+					<img src="../assets/images/access-map.svg?v=20261216-1" width="800" height="600" alt="谷津干潟と自然観察センター・公園駐車場を中心に、京成谷津駅（北・徒歩10〜15分）、JR津田沼駅（北東・バス約15分で谷津干潟バス停）、JR南船橋駅（西・徒歩約20分）、JR新習志野駅（南東・徒歩約20分）、国道357号線下り車線の位置関係を示す概略図">
+					<figcaption>位置関係を示す当サイト作成の概略図です。縮尺や道の形は実際と異なります。詳しい経路は各セクションのGoogleマップをご参照ください。</figcaption>
+				</figure>
 				
 				<nav class="page-anchor-navi page-anchor-navi--access" aria-label="このページの目次">
 					<p class="page-anchor-navi__title">このページの目次</p>
@@ -164,9 +165,11 @@
 					<a href="#bus">バス</a>
 					<a href="#car">車</a>
 				</nav>
-				
-				<!-- 電車+徒歩 -->
-				<h2 class="section__h2" id="train">
+			</section>
+
+			<!-- 電車+徒歩 -->
+			<section class="section" id="train">
+				<h2 class="section__h2">
 					<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1769A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 						<rect x="5" y="3" width="14" height="14" rx="2.5"/>
 						<path d="M5 9.5h14"/>
@@ -186,7 +189,7 @@
 					谷津干潟自然観察センターへは、そこからさらに徒歩約15分（駅からは合計25〜30分ほど）です。
 				</p>
 				<div class="visit-links"><a class="visit-link" href="https://maps.app.goo.gl/pPYguXGFtUJbwWep8" target="_blank" rel="noopener noreferrer">
-						徒歩ルート（Googleマップ）
+						谷津駅からの徒歩ルート（Googleマップ）
 					</a></div>
 				
 				<!-- 南船橋 -->
@@ -195,7 +198,7 @@
 					JR京葉線・武蔵野線「南船橋駅」から、谷津干潟自然観察センターまで徒歩約20分です。干潟の西側から向かうルートです。
 				</p>
 				<div class="visit-links"><a class="visit-link" href="https://maps.app.goo.gl/QZ5F4TBgcXHF8ULX9" target="_blank" rel="noopener noreferrer">
-						徒歩ルート（Googleマップ）
+						南船橋駅からの徒歩ルート（Googleマップ）
 					</a></div>
 				
 				<!-- 新習志野駅 -->
@@ -204,7 +207,7 @@
 					JR京葉線「新習志野駅」から、谷津干潟自然観察センターまで徒歩約20分です。干潟の東側から向かうルートです。
 				</p>
 				<div class="visit-links"><a class="visit-link" href="https://maps.app.goo.gl/2DpeBBfwHpFq6yoz8" target="_blank" rel="noopener noreferrer">
-						徒歩ルート（Googleマップ）
+						新習志野駅からの徒歩ルート（Googleマップ）
 					</a></div>
 			</section>
 
@@ -223,7 +226,7 @@
 				</h2>
 				<p class="section__text">
 					JR総武線「津田沼駅」<strong>南口の10番のりば</strong>から谷津干潟行き、または谷津干潟経由のバスに乗車し、「谷津干潟」で下車します（約15分）。<br>
-					谷津干潟自然観察センターへは、バス停から徒歩約15分です。
+					バス停は干潟のすぐ近くです。谷津干潟自然観察センターへは、バス停から徒歩約15分です。
 				</p>
 				<h3 class="section__h3">バスの時刻表</h3>
 				<div class="visit-links"><a class="visit-link" href="https://transfer-cloud.navitime.biz/keiseibus-group/courses/timetables?busstop=00021386&course-sequence=0008200678-1" target="_blank" rel="noopener noreferrer">
@@ -248,14 +251,17 @@
 					車でお越しの方
 				</h2>
 				<p class="section__text">
-					国道357号線の下り車線沿いにある<strong>「谷津干潟公園駐車場」</strong>をご利用ください。出入りは下り車線からのみとなります。
+					国道357号線の下り車線沿いにある<strong>「谷津干潟公園駐車場」</strong>をご利用ください。出入りは下り車線からのみとなります。<br>
 					駐車場から谷津干潟自然観察センターまでは徒歩数分です。センターの正門入口には駐車場がありませんのでご注意ください。
 				</p>
-				<ul class="section__text">
-					<li>・利用時間：<time datetime="08:30">8:30</time>〜<time datetime="17:30">17:30</time></li>
-					<li>・利用料金：無料</li>
-					<li>・駐車台数：普通車95台・障がい者用3台</li>
-				</ul>
+				<dl class="subpage__dl">
+					<dt>利用時間</dt>
+					<dd><time datetime="08:30">8:30</time>〜<time datetime="17:30">17:30</time></dd>
+					<dt>利用料金</dt>
+					<dd>無料</dd>
+					<dt>駐車台数</dt>
+					<dd>普通車95台・障がい者用3台</dd>
+				</dl>
 				<div class="visit-links"><a class="visit-link" href="https://maps.app.goo.gl/vJDuKyM7NkAoAiaU8" target="_blank" rel="noopener noreferrer">
 						駐車場の地図（Googleマップ）
 					</a></div>

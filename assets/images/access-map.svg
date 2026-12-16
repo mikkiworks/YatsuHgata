@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">谷津干潟へのアクセス概略図</title>
+  <desc id="desc">北を上に、中央の谷津干潟と南側の谷津干潟自然観察センター・公園駐車場を中心に、北の京成谷津駅（徒歩10〜15分）、北東のJR津田沼駅（バス約15分で谷津干潟バス停）、西のJR南船橋駅（西側から徒歩約20分）、南東のJR新習志野駅（東側から徒歩約20分）、国道357号線の下り車線（千葉方面）の位置関係を示した概略図です。</desc>
+  <defs>
+    <marker id="arrow-compass" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#253c44"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#246b9f"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c846b"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8862d"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="600" rx="8" fill="#f7fbfd"/>
+
+  <g font-family="'Hiragino Sans','Noto Sans JP',Meiryo,sans-serif" fill="#253c44" text-anchor="middle">
+    <!-- タイトル・方位 -->
+    <text x="400" y="38" font-size="22" font-weight="bold">谷津干潟へのアクセス概略図</text>
+    <path d="M 748 86 V 48" stroke="#253c44" stroke-width="2.5" marker-end="url(#arrow-compass)"/>
+    <text x="748" y="108" font-size="17" font-weight="bold">北</text>
+
+    <!-- 鉄道路線：JR総武線 -->
+    <path d="M 430 88 H 705" fill="none" stroke="#7a98ab" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 430 88 H 705" fill="none" stroke="#f7fbfd" stroke-width="2" stroke-dasharray="7 7"/>
+    <text x="472" y="76" font-size="13.5" font-weight="bold" fill="#4f6d80">JR総武線</text>
+
+    <!-- 鉄道路線：京成本線 -->
+    <path d="M 48 154 H 705" fill="none" stroke="#7a98ab" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 48 154 H 705" fill="none" stroke="#f7fbfd" stroke-width="2" stroke-dasharray="7 7"/>
+    <text x="98" y="142" font-size="13.5" font-weight="bold" fill="#4f6d80">京成本線</text>
+
+    <!-- 国道357号線（干潟の南西〜南側） -->
+    <path d="M 180 206 C 196 312 204 456 266 466 L 766 468" fill="none" stroke="#cfdce5" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 180 206 C 196 312 204 456 266 466 L 766 468" fill="none" stroke="#f7fbfd" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <!-- 下り車線（千葉方面）の進行方向矢印 -->
+    <path d="M 276 462 H 318" fill="none" stroke="#e8862d" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+    <path d="M 476 463 H 516" fill="none" stroke="#e8862d" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+    <!-- 下り車線から駐車場への出入り矢印 -->
+    <path d="M 540 460 Q 548 446 554 436" fill="none" stroke="#e8862d" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+
+    <!-- 国道357号線ラベル -->
+    <rect x="332" y="454" width="132" height="26" rx="13" fill="#fff" stroke="#9ab4c4" stroke-width="1.5"/>
+    <text x="398" y="472" font-size="13.5" font-weight="bold" fill="#253c44">国道357号線</text>
+    <rect x="576" y="455" width="136" height="24" rx="12" fill="#fff8f1" stroke="#f0c396" stroke-width="1.2"/>
+    <text x="644" y="472" font-size="12.5" font-weight="bold" fill="#a85109">下り（千葉方面）→</text>
+
+    <!-- 鉄道路線：JR京葉線（国道357号線の海側を並走） -->
+    <path d="M 42 232 L 108 294 C 150 388 184 510 264 518 L 766 522" fill="none" stroke="#7a98ab" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 42 232 L 108 294 C 150 388 184 510 264 518 L 766 522" fill="none" stroke="#f7fbfd" stroke-width="2" stroke-dasharray="7 7"/>
+    <text x="403" y="544" font-size="13.5" font-weight="bold" fill="#4f6d80">JR京葉線</text>
+
+    <!-- 谷津干潟（中央） -->
+    <rect x="248" y="256" width="286" height="98" rx="18" fill="#d5eceb" stroke="#a6d4d1" stroke-width="1.5"/>
+    <text x="391" y="315" font-size="30" font-weight="bold" fill="#2f686e">谷津干潟</text>
+
+    <!-- 徒歩ルート：京成谷津駅 → 谷津干潟 -->
+    <path d="M 366 173 V 249" fill="none" stroke="#246b9f" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+    <text x="352" y="206" font-size="13.5" fill="#4b6472" text-anchor="end">谷津遊路商店街</text>
+    <text x="352" y="226" font-size="15" font-weight="bold" fill="#1e5f8f" text-anchor="end">徒歩10〜15分</text>
+
+    <!-- バスルート：JR津田沼駅 → 「谷津干潟」バス停 -->
+    <path d="M 612 106 Q 598 176 534 226" fill="none" stroke="#2c846b" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+    <rect x="606" y="166" width="104" height="28" rx="14" fill="#e4f4ee" stroke="#8fc7b4" stroke-width="1.5"/>
+    <text x="658" y="185" font-size="14" font-weight="bold" fill="#1c6652">バス約15分</text>
+
+    <!-- 「谷津干潟」バス停 -->
+    <circle cx="524" cy="238" r="8" fill="#2c846b" stroke="#fff" stroke-width="2.5"/>
+    <text x="544" y="241" font-size="14.5" font-weight="bold" fill="#1c6652" text-anchor="start">「谷津干潟」バス停</text>
+    <text x="544" y="260" font-size="13" fill="#4b6472" text-anchor="start">センターへ徒歩約15分</text>
+
+    <!-- 徒歩ルート：JR南船橋駅 → 観察センター（西側から） -->
+    <path d="M 150 314 Q 178 378 232 398" fill="none" stroke="#246b9f" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+    <rect x="26" y="346" width="114" height="44" rx="8" fill="#fff" stroke="#c8deea" stroke-width="1.2"/>
+    <text x="83" y="365" font-size="14.5" font-weight="bold" fill="#1e5f8f">徒歩約20分</text>
+    <text x="83" y="383" font-size="12.5" fill="#4b6472">（西側から）</text>
+
+    <!-- 徒歩ルート：JR新習志野駅 → 干潟東側・観察センター（東側から） -->
+    <path d="M 736 502 C 748 432 746 356 644 344 L 543 338" fill="none" stroke="#246b9f" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+    <rect x="606" y="284" width="118" height="44" rx="8" fill="#fff" stroke="#c8deea" stroke-width="1.2"/>
+    <text x="665" y="303" font-size="14.5" font-weight="bold" fill="#1e5f8f">徒歩約20分</text>
+    <text x="665" y="321" font-size="12.5" fill="#4b6472">（東側から）</text>
+
+    <!-- 駅ボックス：JR津田沼駅 -->
+    <rect x="544" y="68" width="136" height="38" rx="8" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <text x="612" y="93" font-size="17" font-weight="bold" fill="#1f3b4d">JR津田沼駅</text>
+
+    <!-- 駅ボックス：京成 谷津駅 -->
+    <rect x="292" y="135" width="148" height="38" rx="8" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <text x="366" y="160" font-size="17" font-weight="bold" fill="#1f3b4d">京成 谷津駅</text>
+
+    <!-- 駅ボックス：JR南船橋駅 -->
+    <rect x="34" y="275" width="144" height="38" rx="8" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <text x="106" y="300" font-size="17" font-weight="bold" fill="#1f3b4d">JR南船橋駅</text>
+
+    <!-- 駅ボックス：JR新習志野駅 -->
+    <rect x="612" y="502" width="154" height="38" rx="8" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <text x="689" y="527" font-size="17" font-weight="bold" fill="#1f3b4d">JR新習志野駅</text>
+
+    <!-- 谷津干潟自然観察センター -->
+    <circle cx="354" cy="354" r="6" fill="#246b9f" stroke="#fff" stroke-width="2"/>
+    <path d="M 354 360 V 380" stroke="#55787e" stroke-width="2"/>
+    <rect x="240" y="380" width="228" height="44" rx="10" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <text x="354" y="408" font-size="16.5" font-weight="bold" fill="#1f3b4d">谷津干潟自然観察センター</text>
+
+    <!-- 谷津干潟公園駐車場 -->
+    <rect x="488" y="376" width="194" height="52" rx="10" fill="#fff8f1" stroke="#e8862d" stroke-width="2"/>
+    <rect x="498" y="389" width="26" height="26" rx="5" fill="#e8862d"/>
+    <text x="511" y="408" font-size="16" font-weight="bold" fill="#fff">P</text>
+    <text x="532" y="399" font-size="14.5" font-weight="bold" fill="#a85109" text-anchor="start">公園駐車場（無料）</text>
+    <text x="532" y="418" font-size="12" fill="#7a4a24" text-anchor="start">下り車線からのみ出入り</text>
+
+    <!-- 注記 -->
+    <text x="400" y="580" font-size="15" fill="#555">位置関係を示す概略図です。縮尺・道の形は実際と異なります。</text>
+  </g>
+</svg>

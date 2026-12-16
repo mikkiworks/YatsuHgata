@@ -2236,6 +2236,31 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
+/* アクセスページ：アクセス概略図 */
+.access-map {
+	margin: 0 0 36px;
+}
+
+.access-map img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+}
+
+.access-map figcaption {
+	margin-top: 12px;
+	font-size: 14px;
+	color: #555;
+}
+
+@media (max-width: 768px) {
+	.access-map {
+		margin-bottom: 24px;
+	}
+}
+
 .page-anchor-navi__title {
 	grid-column: 1 / -1;
 	margin: 0 0 4px;
@@ -2743,6 +2768,7 @@ h1, h2, h3, h4, h5, h6 {
 		font-size: 16px;
 	}
 	.is-instagram .walk-map figcaption,
+	.is-instagram .access-map figcaption,
 	.is-instagram .walk-note {
 		font-size: 11px;
 	}
