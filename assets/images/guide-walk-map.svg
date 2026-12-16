@@ -1,37 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="580" viewBox="0 0 800 580" role="img" aria-labelledby="title desc">
   <title id="title">谷津干潟一周の散策コース概略図</title>
-  <desc id="desc">北を上に、南側の観察センター付近から西側、北側、東側を回って戻る一周約3.5kmのコース。東側の道路沿いと西側の高台が観察ポイントです。センター周辺に休憩場所、南東側に駐車場があります。形や距離を簡略化しています。</desc>
+  <desc id="desc">北を上に、南側の観察センター付近（1）を出発し、西側（2・観察ポイント西側の高台）、北側の遊歩道（3・観察デッキ）、東側（4・観察ポイント東側の道路沿いと観察デッキ）を時計回りに回って戻る一周約3.5km（歩く約60分・観察しながら約90分）の概略図です。南東側に無料の公園駐車場があります。</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow-compass" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#253c44"/>
+    </marker>
+    <marker id="arrow-course" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#246b9f"/>
     </marker>
   </defs>
+
+  <!-- 背景 -->
   <rect width="800" height="580" rx="8" fill="#f7fbfd"/>
-  <g font-family="'Hiragino Sans',Meiryo,sans-serif" fill="#253c44" text-anchor="middle">
-    <text x="400" y="42" font-size="23" font-weight="bold">一周 約3.5km・時計回りの例</text>
-    <path d="M740 110 V65" stroke="#253c44" stroke-width="3" marker-end="url(#arrow)"/>
-    <text x="740" y="137" font-size="21">北</text>
-    <rect x="185" y="155" width="470" height="190" rx="14" fill="#d5eceb"/>
-    <path d="M390 385 L260 370 L125 285 L155 140 Q360 90 650 150 L700 340 L590 395 Z" fill="none" stroke="#246b9f" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M250 364 L200 333 M141 226 L148 182 M355 119 L415 122 M675 230 L687 277 M563 394 L504 390" fill="none" stroke="#246b9f" stroke-width="3" marker-end="url(#arrow)"/>
-    <circle cx="678" cy="248" r="12" fill="#e8862d" stroke="#fff" stroke-width="3"/>
-    <text x="678" y="253" font-size="14" font-weight="bold" fill="#fff">★</text>
-    <text x="588" y="253" font-size="15" font-weight="bold" fill="#346d73">東側の道路沿い</text>
-    <circle cx="141" cy="208" r="12" fill="#e8862d" stroke="#fff" stroke-width="3"/>
-    <text x="141" y="213" font-size="14" font-weight="bold" fill="#fff">★</text>
-    <text x="252" y="213" font-size="15" font-weight="bold" fill="#346d73">西側の高台</text>
-    <text x="405" y="250" font-size="35" fill="#346d73">谷津干潟</text>
-    <text x="405" y="284" font-size="18">水辺の景色や野鳥を楽しむ</text>
-    <text x="385" y="90" font-size="23" font-weight="bold">③ 北側の遊歩道</text>
-    <text x="82" y="262" font-size="22" font-weight="bold">② 西側</text>
-    <text x="714" y="390" font-size="22" font-weight="bold">④ 東側</text>
-    <circle cx="390" cy="385" r="11" fill="#fff" stroke="#246b9f" stroke-width="5"/>
-    <path d="M390 398 V428" stroke="#55787e" stroke-width="2"/>
-    <rect x="205" y="430" width="370" height="82" rx="10" fill="#fff" stroke="#9fc8d3"/>
-    <text x="390" y="461" font-size="23" font-weight="bold">① 観察センター付近</text>
-    <text x="390" y="492" font-size="21">出発・到着／休憩</text>
-    <path d="M590 395 L627 457" stroke="#55787e" stroke-width="2" stroke-dasharray="5 5"/>
-    <text x="659" y="490" font-size="22">公園駐車場</text>
-    <text x="400" y="552" font-size="18" fill="#555">位置関係を示す概略図です。縮尺・道の形は実際と異なります。</text>
+
+  <g font-family="'Hiragino Sans','Noto Sans JP',Meiryo,sans-serif" fill="#253c44" text-anchor="middle">
+    <!-- タイトル・目安・方位 -->
+    <text x="400" y="36" font-size="21" font-weight="bold">谷津干潟 一周散策コース（時計回りの例）</text>
+    <rect x="204" y="48" width="392" height="26" rx="13" fill="#e7f2f8" stroke="#bcd8e8" stroke-width="1.2"/>
+    <text x="400" y="66" font-size="13.5" font-weight="bold" fill="#1e5f8f">一周 約3.5km｜歩く約60分・観察しながら約90分</text>
+
+    <path d="M 744 80 V 44" stroke="#253c44" stroke-width="2.5" marker-end="url(#arrow-compass)"/>
+    <text x="744" y="102" font-size="17" font-weight="bold">北</text>
+
+    <!-- 北側の方向ヒント -->
+    <text x="400" y="99" font-size="13" font-weight="bold" fill="#4f6d80">↑ 谷津バラ園・京成谷津駅方面</text>
+
+    <!-- 谷津干潟（中央） -->
+    <rect x="232" y="194" width="336" height="156" rx="28" fill="#d5eceb" stroke="#a6d4d1" stroke-width="1.5"/>
+    <text x="400" y="266" font-size="34" font-weight="bold" fill="#2f686e">谷津干潟</text>
+    <text x="400" y="300" font-size="15.5" fill="#3d6c71">水辺の景色や野鳥を楽しむ</text>
+
+    <!-- 遊歩道一周コース（時計回り） -->
+    <rect x="192" y="162" width="416" height="220" rx="68" fill="none" stroke="#246b9f" stroke-width="5.5"/>
+
+    <!-- コース進行矢印（線上配置） -->
+    <path d="M 314 382 H 274" fill="none" stroke="#246b9f" stroke-width="4" marker-end="url(#arrow-course)"/>
+    <path d="M 192 312 V 274" fill="none" stroke="#246b9f" stroke-width="4" marker-end="url(#arrow-course)"/>
+    <path d="M 374 162 H 428" fill="none" stroke="#246b9f" stroke-width="4" marker-end="url(#arrow-course)"/>
+    <path d="M 608 232 V 256" fill="none" stroke="#246b9f" stroke-width="4" marker-end="url(#arrow-course)"/>
+    <path d="M 520 382 H 472" fill="none" stroke="#246b9f" stroke-width="4" marker-end="url(#arrow-course)"/>
+
+    <!-- ③ 北側の遊歩道 -->
+    <circle cx="336" cy="129" r="12" fill="#246b9f"/>
+    <text x="336" y="134" font-size="14" font-weight="bold" fill="#fff">3</text>
+    <text x="356" y="135" font-size="17" font-weight="bold" fill="#1f3b4d" text-anchor="start">北側の遊歩道</text>
+
+    <!-- 観察デッキ（北側・東側） -->
+    <path d="M 548 148 L 516 160" stroke="#2c846b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <path d="M 606 148 L 591 178" stroke="#2c846b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <circle cx="512" cy="162" r="7" fill="#2c846b" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="588" cy="182" r="7" fill="#2c846b" stroke="#fff" stroke-width="2.5"/>
+    <rect x="524" y="116" width="144" height="30" rx="15" fill="#e4f4ee" stroke="#8fc7b4" stroke-width="1.4"/>
+    <text x="596" y="136" font-size="13" font-weight="bold" fill="#1c6652">観察デッキ（休憩）</text>
+
+    <!-- ② 西側 & ★ 西側の高台 -->
+    <circle cx="72" cy="184" r="12" fill="#246b9f"/>
+    <text x="72" y="189" font-size="14" font-weight="bold" fill="#fff">2</text>
+    <text x="92" y="190" font-size="17" font-weight="bold" fill="#1f3b4d" text-anchor="start">西側</text>
+
+    <circle cx="192" cy="234" r="12" fill="#e8862d" stroke="#fff" stroke-width="2.5"/>
+    <text x="192" y="239" font-size="13.5" font-weight="bold" fill="#fff">★</text>
+    <rect x="30" y="212" width="140" height="44" rx="8" fill="#fff8f1" stroke="#f0c396" stroke-width="1.5"/>
+    <text x="100" y="231" font-size="14.5" font-weight="bold" fill="#a85109">西側の高台</text>
+    <text x="100" y="248" font-size="12" fill="#7a4a24">観察ポイント</text>
+
+    <!-- ④ 東側 & ★ 東側の道路沿い -->
+    <circle cx="662" cy="356" r="12" fill="#246b9f"/>
+    <text x="662" y="361" font-size="14" font-weight="bold" fill="#fff">4</text>
+    <text x="682" y="362" font-size="17" font-weight="bold" fill="#1f3b4d" text-anchor="start">東側</text>
+
+    <circle cx="608" cy="290" r="12" fill="#e8862d" stroke="#fff" stroke-width="2.5"/>
+    <text x="608" y="295" font-size="13.5" font-weight="bold" fill="#fff">★</text>
+    <rect x="630" y="268" width="140" height="44" rx="8" fill="#fff8f1" stroke="#f0c396" stroke-width="1.5"/>
+    <text x="700" y="287" font-size="14.5" font-weight="bold" fill="#a85109">東側の道路沿い</text>
+    <text x="700" y="304" font-size="12" fill="#7a4a24">観察ポイント</text>
+
+    <!-- ① 観察センター付近（出発・到着） -->
+    <circle cx="366" cy="382" r="10" fill="#fff" stroke="#246b9f" stroke-width="4.5"/>
+    <path d="M 366 392 V 420" stroke="#55787e" stroke-width="2"/>
+    <rect x="218" y="420" width="296" height="72" rx="10" fill="#fff" stroke="#246b9f" stroke-width="2.5"/>
+    <circle cx="264" cy="445" r="12" fill="#246b9f"/>
+    <text x="264" y="450" font-size="14" font-weight="bold" fill="#fff">1</text>
+    <text x="284" y="451" font-size="18" font-weight="bold" fill="#1f3b4d" text-anchor="start">観察センター付近</text>
+    <text x="366" y="478" font-size="14" fill="#4b6472">出発・到着 ／ 休憩スペース</text>
+
+    <!-- 公園駐車場（無料） -->
+    <path d="M 550 382 L 580 430" stroke="#7a98ab" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="536" y="430" width="204" height="54" rx="10" fill="#fff8f1" stroke="#e8862d" stroke-width="2"/>
+    <rect x="546" y="444" width="26" height="26" rx="5" fill="#e8862d"/>
+    <text x="559" y="463" font-size="16" font-weight="bold" fill="#fff">P</text>
+    <text x="580" y="454" font-size="14.5" font-weight="bold" fill="#a85109" text-anchor="start">公園駐車場（無料）</text>
+    <text x="580" y="473" font-size="12" fill="#7a4a24" text-anchor="start">国道357号線 下り沿い</text>
+
+    <!-- 凡例 -->
+    <line x1="146" y1="524" x2="178" y2="524" stroke="#246b9f" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="186" y="529" font-size="13" fill="#4b6472" text-anchor="start">一周コース（時計回り）</text>
+
+    <circle cx="378" cy="524" r="9" fill="#e8862d"/>
+    <text x="378" y="528" font-size="10.5" font-weight="bold" fill="#fff">★</text>
+    <text x="394" y="529" font-size="13" fill="#4b6472" text-anchor="start">おすすめ観察ポイント</text>
+
+    <circle cx="566" cy="524" r="6" fill="#2c846b"/>
+    <text x="580" y="529" font-size="13" fill="#4b6472" text-anchor="start">観察デッキ</text>
+
+    <!-- 注記 -->
+    <text x="400" y="560" font-size="14" fill="#555">位置関係を示す概略図です。縮尺・道の形は実際と異なります。</text>
   </g>
 </svg>
