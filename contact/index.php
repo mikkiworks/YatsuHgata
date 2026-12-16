@@ -22,7 +22,7 @@ require __DIR__ . '/form.php';
 	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
 	<!-- メインCSS（最後に読み込むことでフォントが確実に適用される） -->
-	<link rel="stylesheet" href="../assets/css/style.css?v=20261214-layout-b-2">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261216-nav-9">
 	<link rel="stylesheet" href="../assets/css/contact.css?v=20261015-1">
 	
 	<!-- 外部JS -->
@@ -104,13 +104,16 @@ require __DIR__ . '/form.php';
 						アクセス
 					</a>
 				</li>
-				<li>
-					<a href="../contact/" class="gnavi__item active" aria-current="page">
+				<li class="gnavi__contact-item">
+					<a href="../contact/" class="gnavi__item gnavi__item--contact active" aria-current="page">
 						<span class="gnavi__engtxt" lang="en">CONTACT</span>
 						お問い合わせ
 					</a>
 				</li>
 			</ul>
+			<a href="../contact/" class="sidebar__contact" aria-label="お問い合わせ" aria-current="page">
+				<svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="20" rx="3.5"/><path d="M2.03 2.03 13 11.7 23.97 2.03"/></svg>
+			</a>
 			<a href="https://www.instagram.com/yatsuhigatanavi/" class="sidebar__instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram（新しいタブで開く）">
 				<img src="../assets/images/instagram.png" alt="Instagram" width="28" height="28">
 			</a>

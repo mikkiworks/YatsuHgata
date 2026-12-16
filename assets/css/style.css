@@ -302,6 +302,11 @@ h1, h2, h3, h4, h5, h6 {
 	content: none;
 }
 
+/* サイドバー お問い合わせ（PCはメールアイコン、SPはナビ内テキスト） */
+.sidebar__contact {
+	display: none;
+}
+
 /* グローバルナビ */
 .gnavi__item {
 	position: relative;
@@ -2932,13 +2937,77 @@ h1, h2, h3, h4, h5, h6 {
 		font-weight: 700;
 	}
 
+	.gnavi__contact-item,
+	.gnavi__item--contact {
+		display: none;
+	}
+
+	.sidebar__contact {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		color: #222;
+		transition: background-color 0.25s ease, color 0.25s ease;
+	}
+
+	.sidebar__contact::before {
+		content: '';
+		position: absolute;
+		left: -20px;
+		top: 50%;
+		width: 1px;
+		height: 20px;
+		transform: translateY(-50%);
+		background: #DCE5EE;
+		pointer-events: none;
+	}
+
+	.sidebar__contact svg {
+		width: 24px;
+		height: 20px;
+	}
+
+	.sidebar__contact:hover,
+	.sidebar__contact:focus-visible,
+	.sidebar__contact[aria-current="page"] {
+		background-color: var(--color-tint);
+		color: var(--color-primary-dark);
+	}
+
+	.sidebar__contact:focus-visible,
+	.sidebar__instagram:focus-visible {
+		outline: 2px solid var(--color-primary-mid);
+		outline-offset: 2px;
+	}
+
 	.sidebar__instagram {
+		width: 40px;
+		height: 40px;
 		margin: 0;
+		margin-left: -32px;
+		border-radius: 50%;
+		transition: background-color 0.25s ease, opacity 0.25s ease;
+	}
+
+	.sidebar__instagram:hover,
+	.sidebar__instagram:focus-visible {
+		background-color: var(--color-tint);
 	}
 
 	.sidebar__instagram img {
-		width: 24px;
-		height: 24px;
+		width: 21px;
+		height: 21px;
+		opacity: 0.86;
+		transition: opacity 0.25s ease;
+	}
+
+	.sidebar__instagram:hover img,
+	.sidebar__instagram:focus-visible img {
+		opacity: 1;
 	}
 
 	/* コンテンツ幅の上限（ヒーローは全幅のまま） */
@@ -2976,9 +3045,14 @@ h1, h2, h3, h4, h5, h6 {
 		font-weight: 700;
 	}
 
+	.page-top .sidebar__contact svg {
+		width: 25px;
+		height: 21px;
+	}
+
 	.page-top .sidebar__instagram img {
-		width: 26px;
-		height: 26px;
+		width: 22px;
+		height: 22px;
 	}
 }
 

@@ -43,8 +43,8 @@ function renderHeader(activeSection, pathPrefix) {
 		const currentAttribute = isActive ? ' aria-current="page"' : '';
 
 		return [
-			'\t\t\t<li>',
-			`\t\t\t\t<a href="${pathPrefix}${item.href}" class="gnavi__item${activeClass}"${currentAttribute}>`,
+			item.key === 'contact' ? '\t\t\t<li class="gnavi__contact-item">' : '\t\t\t<li>',
+			`\t\t\t\t<a href="${pathPrefix}${item.href}" class="gnavi__item${item.key === 'contact' ? ' gnavi__item--contact' : ''}${activeClass}"${currentAttribute}>`,
 			`\t\t\t\t\t<span class="gnavi__engtxt" lang="en">${item.english}</span>`,
 			`\t\t\t\t\t${item.label}`,
 			'\t\t\t\t</a>',
@@ -84,6 +84,9 @@ function renderHeader(activeSection, pathPrefix) {
 		'\t\t<ul>',
 		navigation,
 		'\t\t</ul>',
+		`\t\t<a href="${pathPrefix}contact/" class="sidebar__contact" aria-label="お問い合わせ"${activeSection === 'contact' ? ' aria-current="page"' : ''}>`,
+		'\t\t\t<svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="20" rx="3.5"/><path d="M2.03 2.03 13 11.7 23.97 2.03"/></svg>',
+		'\t\t</a>',
 		'\t\t<a href="https://www.instagram.com/yatsuhigatanavi/" class="sidebar__instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram（新しいタブで開く）">',
 		`\t\t\t<img src="${pathPrefix}assets/images/instagram.png" alt="Instagram" width="28" height="28">`,
 		'\t\t</a>',
