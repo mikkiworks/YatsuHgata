@@ -1572,30 +1572,6 @@ ol.subpage__list > .subpage__list-item {
 	display: none;
 }
 
-/* MiKKiメモ：運営者の本音を短く添える部品（本文の最後・公式リンクの前） */
-.mikki-memo {
-	width: 90%;
-	margin: 26px auto 30px auto;
-	padding: 14px 18px 15px;
-	background: var(--color-tint);
-	border-radius: 10px;
-}
-
-.mikki-memo__title {
-	margin: 0 0 5px 0;
-	font-size: 13px;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-	color: var(--color-primary-dark);
-}
-
-.mikki-memo__text {
-	margin: 0;
-	font-size: 15px;
-	line-height: 1.85;
-	color: #44566b;
-}
-
 .news__details {
 	display: grid;
 	grid-template-columns: 5em minmax(0, 1fr);
