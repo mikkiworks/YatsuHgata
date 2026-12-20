@@ -49,6 +49,7 @@ export const pages = new Map([
 	['news/2026/1204.html', 'news'],
 	['news/2026/1205.html', 'news'],
 	['news/2026/1216.html', 'news'],
+	['news/2026/1220.html', 'news'],
 	['news/index.html', 'news'],
 	['news/page2.html', 'news'],
 	['partner/index.html', null],
