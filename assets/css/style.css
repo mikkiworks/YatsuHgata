@@ -418,6 +418,73 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
+.nowrap {
+	white-space: nowrap;
+}
+
+/**** つながる谷津干潟・協力パートナー（2カラムまとめ） ****/
+.top-promos {
+	width: min(80%, 1000px);
+	margin: 0 auto 70px auto;
+	padding-top: 56px;
+	border-top: 1px solid #E4EEF6;
+
+	@media (max-width: 1200px) {
+		width: calc(100% - 80px);
+		margin: 0 auto 50px auto;
+		padding-top: 36px;
+	}
+	@media (max-width: 768px) {
+		width: 90%;
+		margin: 0 auto 40px auto;
+		padding-top: 32px;
+	}
+}
+
+.top-promos .partner {
+	width: 100%;
+	margin: 0 0 40px 0;
+
+	@media (max-width: 768px) {
+		margin-bottom: 36px;
+	}
+}
+
+.top-promos .partner:last-child {
+	margin-bottom: 0;
+}
+
+@media (min-width: 769px) {
+	.top-promos {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 28px;
+		align-items: stretch;
+		padding-left: 2%;
+		padding-right: 2%;
+	}
+
+	.top-promos > .partner {
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		grid-template-rows: subgrid;
+		grid-row: span 3;
+		margin: 0;
+	}
+
+	.top-promos > .partner .partner__card {
+		height: 100%;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.top-promos > .partner .partner__text {
+		margin-left: 0;
+		margin-right: 0;
+		margin-top: 16px;
+	}
+}
+
 /**** 協力パートナー ****/
 .partner {
 	width: min(80%, 1000px);
@@ -433,7 +500,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .partner__title {
-	margin: 0 0 40px 0;
+	margin: 0 0 24px 0;
 	text-align: center;
 	font-size: 22px;
 	font-weight: bold;
@@ -441,7 +508,7 @@ h1, h2, h3, h4, h5, h6 {
 	letter-spacing: 2px;
 	
 	@media (max-width: 768px) {
-		margin: 0 0 20px 0;
+		margin: 0 0 16px 0;
 	}
 }
 .partner__eng {
@@ -508,9 +575,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* トップのパートナー募集バナー */
 .partner__cta {
-	display: block;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	width: 100%;
-	padding: 40px 24px;
+	height: 100%;
+	padding: 32px 24px;
 	border: 1px solid var(--color-border);
 	border-radius: 8px;
 	background-color: var(--color-tint);
@@ -522,16 +592,20 @@ h1, h2, h3, h4, h5, h6 {
 	transition: background-color 0.3s;
 
 	@media (max-width: 768px) {
-		padding: 30px 16px;
+		padding: 24px 16px;
 	}
 }
 .partner__cta:hover {
 	background-color: var(--color-tint-strong);
 }
+.partner__cta:focus-visible {
+	outline: 2px solid var(--color-primary-mid);
+	outline-offset: 3px;
+}
 .partner__cta-label {
 	display: block;
 	margin: 0 0 12px 0;
-	font-size: 24px;
+	font-size: 22px;
 	font-weight: bold;
 	letter-spacing: 2px;
 	color: var(--color-primary-dark);
@@ -542,7 +616,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .partner__cta-text {
 	display: block;
-	margin: 0 0 22px 0;
+	margin: 0 0 20px 0;
 	font-size: 15px;
 	line-height: 1.8;
 	color: #444;
@@ -550,10 +624,12 @@ h1, h2, h3, h4, h5, h6 {
 
 	@media (max-width: 768px) {
 		font-size: 14px;
+		margin-bottom: 18px;
 	}
 }
 .partner__cta-link {
 	display: inline-block;
+	margin-top: auto;
 	padding: 12px 28px;
 	border-radius: 999px;
 	background: var(--color-primary-dark);
@@ -3045,11 +3121,16 @@ ol.subpage__list > .subpage__list-item {
 
 	/* コンテンツ幅の上限（ヒーローは全幅のまま） */
 	.topblock,
+	.top-promos,
 	.partner,
 	.footer {
 		width: min(1240px, calc(100% - 180px));
 		margin-left: auto;
 		margin-right: auto;
+	}
+
+	.top-promos > .partner {
+		width: 100%;
 	}
 }
 

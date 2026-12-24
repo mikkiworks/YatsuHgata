@@ -38,7 +38,7 @@
 		document.querySelectorAll('main .pagetitle, main .tidearea, .top-tides').forEach((element) => {
 			animate(element, 6, 800);
 		});
-		const sections = new Set(document.querySelectorAll('main > .topblock, main > .partner, main .formbox'));
+		const sections = new Set(document.querySelectorAll('main > .topblock, main > .top-promos, main > .partner, main .formbox'));
 		document.querySelectorAll('main .content').forEach((content) => {
 			const children = content.querySelectorAll(':scope > section');
 			if (children.length) children.forEach((section) => sections.add(section));
