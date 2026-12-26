@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="満潮と干潮の時刻が毎日約50分ずつ遅れるのは、月が地球の周りを公転しているためです。潮の時刻がずれる仕組みを、短く紹介します。">
+	<meta property="og:type" content="article">
+	<meta property="og:site_name" content="谷津干潟ナビ">
+	<meta property="og:title" content="潮の時刻は、なぜ毎日約50分ずれるの？｜谷津干潟ナビ">
+	<meta property="og:description" content="満潮と干潮の時刻が毎日約50分ずつ遅れるのは、月が地球の周りを公転しているためです。潮の時刻がずれる仕組みを、短く紹介します。">
+	<meta property="og:image" content="https://yatsuhigata.com/assets/images/ogp.png">
+	<meta property="og:url" content="https://yatsuhigata.com/trivia/tide-time-shift.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="潮の時刻は、なぜ毎日約50分ずれるの？｜谷津干潟ナビ">
+	<meta name="twitter:description" content="満潮と干潮の時刻が毎日約50分ずつ遅れるのは、月が地球の周りを公転しているためです。潮の時刻がずれる仕組みを、短く紹介します。">
+	<meta name="twitter:image" content="https://yatsuhigata.com/assets/images/ogp.png">
+	<title>潮の時刻は、なぜ毎日約50分ずれるの？｜谷津干潟ナビ</title>
+	<link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Hannari&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../assets/css/style.css?v=20261216-nav-9">
+	<link rel="stylesheet" href="../assets/css/first-visit.css?v=20261216-1">
+	<link rel="stylesheet" href="../assets/css/trivia.css?v=20261226-6">
+	<link rel="canonical" href="https://yatsuhigata.com/trivia/tide-time-shift.html">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "谷津干潟ナビ",
+		"url": "https://yatsuhigata.com/"
+	}
+	</script>
+	<script src="../assets/js/main.js" defer></script>
+	<script src="../assets/js/site-motion.js?v=20261120-1" defer></script>
+	<!-- 自分のブラウザをGA4の計測から除外（analytics_off=1で登録、0で解除） -->
+	<script>
+	  (() => {
+	    const measurementId = 'G-1NTGB4XW62';
+	    const storageKey = 'yatsuhigata_ga_exclude';
+	    const setting = new URLSearchParams(location.search).get('analytics_off');
+	    let excluded = setting === '1';
+	    try {
+	      if (setting === '1') localStorage.setItem(storageKey, '1');
+	      if (setting === '0') localStorage.removeItem(storageKey);
+	      excluded = excluded || (setting !== '0' && localStorage.getItem(storageKey) === '1');
+	    } catch (error) {
+	      // 保存できない場合も、このページで指定した除外は有効にする。
+	    }
+	    if (excluded) window[`ga-disable-${measurementId}`] = true;
+	  })();
+	</script>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1NTGB4XW62"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-1NTGB4XW62');
+	</script>
+</head>
+
+<body>
+
+<!-- Wrapper -->
+<div class="wrapper">
+
+<!-- サイドバー/ハンバーガーメニュー -->
+<header class="sidebar">
+
+	<!-- SP用ハンバーガーボタン -->
+	<button type="button" class="sidebar__toggle" id="js-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnavi">
+		<span></span>
+		<span></span>
+		<span></span>
+	</button>
+
+	<!-- ロゴ -->
+	<a href="../" class="sidebar__logo" aria-label="谷津干潟ナビ トップへ">
+		<img class="logo__badge" src="../assets/images/logo-badge.png" alt="">
+		<span class="logo__txt">
+			<span class="logo__en">YATSU-HIGATA NAVI</span>
+			<span class="logo__ja">谷津干潟ナビ</span>
+		</span>
+	</a>
+
+	<!-- グローバルナビ -->
+	<nav class="gnavi" id="gnavi" aria-label="メインナビゲーション">
+
+		<!-- SP用満干時間 -->
+		<div class="tidearea sp" aria-live="polite">
+			<strong class="tidearea__title" data-tide-date>今日の満干時間</strong>
+			<span class="tidearea__time" data-tide-high>満潮　読み込み中</span>
+			<span class="tidearea__time" data-tide-low>干潮　読み込み中</span>
+		</div>
+
+		<ul>
+			<li>
+				<a href="../news/" class="gnavi__item">
+					<span class="gnavi__engtxt" lang="en">NEWS</span>
+					最新情報
+				</a>
+			</li>
+			<li>
+				<a href="../about/" class="gnavi__item">
+					<span class="gnavi__engtxt" lang="en">ABOUT</span>
+					谷津干潟とは
+				</a>
+			</li>
+			<li>
+				<a href="../guide/" class="gnavi__item">
+					<span class="gnavi__engtxt" lang="en">GUIDE</span>
+					観察・散策ガイド
+				</a>
+			</li>
+			<li>
+				<a href="../access/" class="gnavi__item">
+					<span class="gnavi__engtxt" lang="en">ACCESS</span>
+					アクセス
+				</a>
+			</li>
+			<li class="gnavi__contact-item">
+				<a href="../contact/" class="gnavi__item gnavi__item--contact">
+					<span class="gnavi__engtxt" lang="en">CONTACT</span>
+					お問い合わせ
+				</a>
+			</li>
+		</ul>
+		<a href="../contact/" class="sidebar__contact" aria-label="お問い合わせ">
+			<svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="20" rx="3.5"/><path d="M2.03 2.03 13 11.7 23.97 2.03"/></svg>
+		</a>
+		<a href="https://www.instagram.com/yatsuhigatanavi/" class="sidebar__instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram（新しいタブで開く）">
+			<img src="../assets/images/instagram.png" alt="Instagram" width="28" height="28">
+		</a>
+	</nav>
+</header>
+
+<!-- 右側全体 -->
+<div class="rightside">
+
+<!-- コンテンツ -->
+<main class="main main--birds">
+
+	<!-- コンテンツ全体 -->
+	<div class="subpage">
+
+		<!-- ページタイトル -->
+		<div class="pagetitle trivia__head">
+			<span class="pagetitle__eng" lang="en">Trivia</span>
+			<span class="trivia__series">谷津干潟の豆知識｜干潟のしくみ</span>
+			<h1 class="pagetitle__heading trivia__title">潮の時刻は、なぜ毎日約50分ずれるの？</h1>
+		</div>
+
+		<!-- コンテンツ -->
+		<article class="content">
+			<div class="trivia__answer">
+				<span class="trivia__answer-label">答え</span>
+				<p class="section__text trivia__answer-text">月が、地球の周りを公転しているからです。地球が1回転する間に、月は約13度先へ進んでしまいます。月が再び真上に来るまで地球は約50分余分に回らなければならず、その分、満潮と干潮の時刻が毎日遅れていきます。</p>
+			</div>
+			<ul class="trivia__stats">
+				<li class="trivia__stat"><span class="trivia__stat-num">約50<small>分</small></span><span class="trivia__stat-cap">毎日遅れる量</span></li>
+				<li class="trivia__stat"><span class="trivia__stat-num">24<small>時間</small>50<small>分</small></span><span class="trivia__stat-cap">太陰日（月から見た1日）</span></li>
+				<li class="trivia__stat"><span class="trivia__stat-num">約12<small>時間</small>25<small>分</small></span><span class="trivia__stat-cap">満潮から次の満潮</span></li>
+			</ul>
+			<section class="section">
+				<figure class="section__imgarea center trivia__figure">
+					<img src="../assets/images/trivia-low-tide.jpg" alt="干潮で干上がった谷津干潟とアオサギ" style="display: block; width: 100%; height: auto; margin: 0 auto; object-position: 50% 82%;" decoding="async">
+					<figcaption class="trivia__caption">干潮の谷津干潟。この姿が見られる時刻は、毎日約50分ずつ遅れていきます</figcaption>
+				</figure>
+				<p class="section__text">潮の満ち引きを起こす主役は、月です。月の引力などが生む「起潮力」によって海面が引っ張られ、地球の自転に合わせて、多くの場所で1日に2回ずつ満潮と干潮が訪れます。</p>
+				<p class="section__text">ところが月は、止まっていません。月は約27.3日かけて地球の周りを公転していて、1日で約13度、先へ進みます。地球が1回転しても月はもう同じ場所にはおらず、月が再び真上に来るまで、地球は約50分余分に回らなければなりません。この「月から見た1日」は太陰日と呼ばれ、24時間50分あります。</p>
+				<p class="section__text">満潮から次の満潮までは、その半分の約12時間25分。毎日約50分ずつ遅れるので、1週間たつと干潮の時刻は約6時間もずれ、朝に干上がっていた干潟が、翌週には昼に干上がるようになります。</p>
+				<p class="section__text">谷津干潟で生きものを観察するなら、出かける前にその日の干潮時刻を確かめるのがおすすめです。当サイトの<a href="../guide/tides.html">満干時間・潮見表</a>で、今日と明日の時刻をチェックできます。</p>
+			</section>
+
+			<p class="trivia__source">出典：気象庁「潮汐・海面水位の知識 潮汐の仕組み」　確認日：2026年12月26日</p>
+
+			<div class="subpage__next subpage__next--back">
+				<a href="./">豆知識一覧へ</a>
+			</div>
+
+		</article>
+	</div>
+
+</main>
+	
+<footer class="footer">
+	<a href="../" class="footer__logo">
+		<img class="logo__badge" src="../assets/images/logo-badge.png" alt="">
+		<span class="logo__txt">
+			<span class="logo__en">YATSU-HIGATA NAVI</span>
+			<span class="logo__ja">谷津干潟ナビ</span>
+		</span>
+	</a>
+	<nav aria-label="フッターナビゲーション">
+	<ul class="footer__list">
+		<li class="footer__item"><a href="../about/master.html">管理人について</a></li>
+		<li class="footer__item"><a href="../partner/">協力パートナー募集</a></li>
+		<li class="footer__item"><a href="../web-support/">Web制作・更新のご相談</a></li>
+		<li class="footer__item"><a href="../privacy/">プライバシーポリシー</a></li>
+	</ul>
+	</nav>
+	<small class="footer__source">出典：<a href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=QL" target="_blank" rel="noopener noreferrer">気象庁「千葉」潮位表</a>（加工）</small>
+	<small class="footer__copy">Copyright &copy; YATSUHIGATA NAVI. All rights reserved.</small>
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>

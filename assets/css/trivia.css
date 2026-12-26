@@ -74,6 +74,12 @@
 	letter-spacing: 0.06em;
 }
 
+/* 写真：2:1の横長で表示（ファイルはそのまま、表示だけトリミング） */
+.trivia__figure img {
+	aspect-ratio: 3 / 1.5;
+	object-fit: cover;
+}
+
 /* 写真キャプション */
 .trivia__caption {
 	margin-top: 10px;
@@ -90,6 +96,35 @@
 	font-size: 14px;
 	line-height: 1.8;
 	color: var(--color-text-muted);
+}
+
+/* 次の豆知識 */
+.trivia__next {
+	display: block;
+	margin: 34px 0 0 0;
+	padding: 20px 22px;
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	background: var(--color-bg-surface);
+	color: inherit;
+	text-decoration: none;
+}
+.trivia__next:hover {
+	background: var(--color-bg-base);
+}
+.trivia__next-label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 0.14em;
+	color: var(--color-primary-mid);
+}
+.trivia__next-q {
+	display: block;
+	font-family: var(--font-family-serif);
+	font-size: 22px;
+	line-height: 1.55;
 }
 
 /**** 谷津干潟の豆知識（一覧ページ） ****/

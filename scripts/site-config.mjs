@@ -58,6 +58,7 @@ export const pages = new Map([
 	['partner/index.html', null],
 	['trivia/index.html', null],
 	['trivia/inland-tidal-flat.html', null],
+	['trivia/tide-time-shift.html', null],
 	['web-support/index.html', null],
 	['privacy/index.html', null]
 ]);
